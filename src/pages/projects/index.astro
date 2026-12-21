@@ -3,13 +3,13 @@ import WithTabs from "../../layouts/WithTabs.astro"
 import { Image } from "astro:assets"
 import Proof from "../../components/Proof.astro"
 import orbit from "../../assets/orbit-deploy.png"
-import malware from "../../assets/malware-home.png"
+import malware from "../../assets/malware-result.jpg"
 import routa from "../../assets/routa-result.png"
 import { projects, others } from "../../data/site.js"
 
 const load = import.meta.glob("../../data/detail/*.js", { eager: true })
 const issues = (id) => load[`../../data/detail/${id}.js`].default.issues
-const shots = { orbit: [orbit, "Orbit 배포 승인 화면"], malware: [malware, "PE 파일 정적 분석 첫 화면"], routa: [routa, "ROUTA 추천 결과 화면"] }
+const shots = { orbit: [orbit, "Orbit 배포 승인 화면"], malware: [malware, "단일 파일 분석 결과 화면"], routa: [routa, "ROUTA 추천 결과 화면"] }
 ---
 <WithTabs title="프로젝트 | 송정근" description="송정근이 만든 프로젝트 목록입니다. 맡은 일과 해결한 문제를 프로젝트마다 정리했습니다." at="projects" current="/projects/">
   <section class="head field">
