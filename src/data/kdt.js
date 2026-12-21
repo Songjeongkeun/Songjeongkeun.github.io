@@ -4,8 +4,10 @@ const kdt = (p) => `https://github.com/Songjeongkeun/KDT/tree/main/${enc(p)}`
 const hw = (p) => `https://github.com/Songjeongkeun/KDT-HW/tree/main/${enc(p)}`
 
 export const course = {
-  name: "랭체인 AI 영상객체탐지분석 플랫폼 구축",
-  since: "2026.05",
+  academy: "코리아 AI 아카데미",
+  name: "랭체인 AI 영상객체탐지분석 시즌2",
+  round: "5회차",
+  period: "2026.05 – 2026.12",
   repo: "https://github.com/Songjeongkeun/KDT",
   homework: "https://github.com/Songjeongkeun/KDT-HW",
   series: `https://velog.io/@j_keun/series/${encodeURIComponent("랭체인-AI-영상객체탐지분석-플랫폼-구축")}`,
