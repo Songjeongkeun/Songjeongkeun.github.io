@@ -17,18 +17,26 @@ const shots = { orbit: [orbit, "Orbit 배포 승인 화면"], malware: [malware,
     <p>대표 프로젝트 5개는 맡은 일과 문제를 해결한 과정까지 자세히 정리했습니다.</p>
   </section>
 
-  <section class="band list">
+  <section class="band tint list">
     {projects.map((p) => (
       <article>
-        <div class="lead">
-          <h2><a href={p.page}>{p.name}</a></h2>
-          <p>{p.summary}</p>
-          <p class="small">{p.period}, {p.team}<br />{p.tech}</p>
-        </div>
-        <div class="fig">
-          {shots[p.id]
-            ? <a class="shot" href={p.page}><Image src={shots[p.id][0]} alt={shots[p.id][1]} widths={[480, 900, 1300]} sizes="(max-width: 900px) 70vw, 600px" /></a>
-            : <Proof id={p.id} />}
+        <div class="upper">
+          <div class="lead">
+            <p class="meta">{p.period} · {p.team}</p>
+            <h2><a href={p.page}>{p.name}</a></h2>
+            <p class="sum">{p.summary}</p>
+            <p class="role"><b>맡은 일</b>{p.role}</p>
+            <ul class="chips">{p.tech.split(", ").map((t) => <li>{t}</li>)}</ul>
+            <p class="links">
+              <a class="btn fill" href={p.page}>자세히 보기</a>
+              <a class="btn" href={p.repo}>GitHub</a>
+            </p>
+          </div>
+          <div class="fig on-light">
+            {shots[p.id]
+              ? <a class="shot" href={p.page}><Image src={shots[p.id][0]} alt={shots[p.id][1]} widths={[480, 900, 1300]} sizes="(max-width: 900px) 80vw, 560px" /></a>
+              : <Proof id={p.id} />}
+          </div>
         </div>
         <div class="solved">
           <h3>해결한 문제</h3>
@@ -38,36 +46,50 @@ const shots = { orbit: [orbit, "Orbit 배포 승인 화면"], malware: [malware,
     ))}
   </section>
 
-  <section class="band tint">
+  <section class="band">
     <h2>다른 프로젝트</h2>
-    <ul class="rows">{others.map(([n, d, t, href]) => (
-      <li><a href={href}><b>{n}</b><span>{d}</span><span class="small">{t}</span></a></li>
+    <ul class="others">{others.map(([n, d, t, href]) => (
+      <li><a href={href}><b>{n}</b><span>{d}</span><ul class="chips">{t.split(", ").map((x) => <li>{x}</li>)}</ul></a></li>
     ))}</ul>
   </section>
 </WithTabs>
 <style>
   .head { padding-inline: var(--pad); padding-block: clamp(40px, 5vw, 72px); }
-  .head p { margin-top: 14px; font-size: 18px; color: var(--field-soft); }
-  .list { padding-top: 12px; }
-  article { display: grid; grid-template: "lead fig" auto "solved solved" auto / minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px clamp(28px, 5cqi, 72px); align-items: center; padding-block: clamp(48px, 6cqi, 76px); border-bottom: 1px solid var(--line); }
-  article:last-child { border: 0; padding-bottom: 0; }
-  .lead { grid-area: lead; }
-  .fig { grid-area: fig; }
-  .solved { grid-area: solved; }
-  article h2 { font-size: clamp(30px, 3.4cqi, 40px); }
+  .head p { margin-top: 14px; font-size: 19px; color: var(--field-soft); }
+  .list { display: grid; gap: 24px; }
+  article { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  .upper { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .lead { display: flex; flex-direction: column; gap: 12px; padding: clamp(24px, 3.4cqi, 40px); }
+  .meta { font-size: 15px; color: var(--muted); }
+  article h2 { font-size: clamp(26px, 2.8cqi, 34px); line-height: 1.25; }
   article h2 a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
   article h2 a:hover { text-decoration: underline; }
-  article h2 + p { margin: 8px 0 16px; font-size: clamp(18px, 1.7cqi, 20px); line-height: 1.6; }
-  .shot { display: block; height: clamp(220px, 34cqi, 360px); overflow: hidden; border: 1px solid var(--line-2); border-radius: 14px; }
-  .shot img { width: 100%; }
-  article h3 { font-size: 20px; margin-bottom: 8px; }
-  .solved ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 5cqi, 72px); }
-  .solved a { display: flex; align-items: center; min-height: 48px; border-top: 1px solid var(--line); text-decoration: none; font-weight: 600; }
+  .sum { font-size: 18px; line-height: 1.65; }
+  .role { font-size: 16px; color: var(--muted); }
+  .role b { color: var(--ink); margin-right: .6em; }
+  .links { margin-top: 8px; }
+  .fig { display: flex; align-items: center; }
+  .fig > :global(*) { width: 100%; }
+  .fig:has(.shot) { align-items: end; }
+  .shot { display: block; height: clamp(240px, 32cqi, 380px); overflow: hidden; padding: 32px 0 0 32px; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: left top; border-radius: 10px 0 0 0; box-shadow: 0 0 0 1px var(--line-2); }
+  .solved { padding: 22px clamp(24px, 3.4cqi, 40px) 26px; border-top: 1px solid var(--line); }
+  .solved h3 { font-size: 17px; color: var(--muted); margin-bottom: 6px; }
+  .solved ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+  .solved a { display: block; min-height: 48px; padding-block: 11px; line-height: 1.5; font-weight: 600; text-decoration: none; }
+  .solved a::after { content: "→"; margin-left: .5em; color: var(--mark); }
   .solved a:hover { text-decoration: underline; }
-  .rows { margin-top: 28px; border-top: 1px solid var(--line-2); }
-  .rows a { display: grid; grid-template-columns: 11em 1fr auto; gap: 4px 24px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line-2); text-decoration: none; }
-  .rows a:hover b { text-decoration: underline; }
-  @container (max-width: 900px) { article { grid-template: "lead" "fig" "solved" / minmax(0, 1fr); } }
-  @container (max-width: 640px) { .solved ul { grid-template-columns: minmax(0, 1fr); } }
-  @container (max-width: 640px) { .rows a { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+  .others { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+  .others > li > a { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 22px 24px; border: 1px solid var(--line); border-radius: 16px; text-decoration: none; }
+  .others > li > a:hover { border-color: var(--main-3); }
+  .others > li > a:hover b { text-decoration: underline; }
+  .others b { font-size: 20px; }
+  .others span { color: var(--muted); }
+  @container (max-width: 900px) {
+    .upper { grid-template-columns: minmax(0, 1fr); }
+    .fig { order: -1; }
+    .shot { height: clamp(200px, 50cqi, 340px); }
+  }
+  @container (max-width: 700px) { .solved ul, .others { grid-template-columns: minmax(0, 1fr); } }
+  @container (max-width: 480px) { .shot { padding: 20px 0 0 20px; } }
 </style>

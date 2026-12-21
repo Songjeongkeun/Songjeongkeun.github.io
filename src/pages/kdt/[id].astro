@@ -18,7 +18,7 @@ const groups = [["수업", posts[s.id].filter((p) => !p.extra)], ["과제와 추
   <section class="band">
     <h2>과제와 프로젝트</h2>
     <ul class="work">{s.work.map(([t, text, label, href]) => (
-      <li><h3>{t}</h3><div><p>{text}</p><a href={href}>{label}</a></div></li>
+      <li><h3>{t}</h3><p>{text}</p><a href={href}>{label} 보기 →</a></li>
     ))}</ul>
   </section>
 
@@ -35,25 +35,26 @@ const groups = [["수업", posts[s.id].filter((p) => !p.extra)], ["과제와 추
   </section>
 
   <nav class="band move" aria-label="이전·다음 과목">
-    {prev ? <a href={`/kdt/${prev.id}/`}>이전: <b>{prev.name}</b></a> : <a href="/kdt/">전체 수업</a>}
-    {next ? <a href={`/kdt/${next.id}/`}>다음: <b>{next.name}</b></a> : <a href="/kdt/">전체 수업</a>}
+    {prev ? <a href={`/kdt/${prev.id}/`}><span>이전 과목</span><b>{prev.name}</b></a> : <a href="/kdt/"><span>목록</span><b>전체 수업</b></a>}
+    {next ? <a class="nx" href={`/kdt/${next.id}/`}><span>다음 과목</span><b>{next.name}</b></a> : <a class="nx" href="/kdt/"><span>목록</span><b>전체 수업</b></a>}
   </nav>
 </WithTabs>
 <style>
   .head { padding-inline: var(--pad); padding-block: clamp(36px, 5vw, 72px); }
   .head p { margin: 14px 0 28px; font-size: 18px; color: var(--field-soft); max-width: 38em; }
   .head h2 { font-size: 16px; letter-spacing: 0; color: var(--field-pale); margin-bottom: 10px; }
-  .work { margin-top: 24px; }
-  .work li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8px 48px; padding-block: 22px; border-top: 1px solid var(--line); }
+  .work { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-top: 24px; }
+  .work li { display: flex; flex-direction: column; gap: 6px; padding: 22px 24px 14px; border: 1px solid var(--line); border-radius: 16px; }
   .work h3, .posts h3 { font-size: 20px; }
-  .work a { display: inline-flex; align-items: center; min-height: 44px; }
+  .work p { color: var(--muted); }
+  .work a { display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; font-weight: 700; color: var(--main); }
+  .posts { background: #fff; border-radius: 18px; padding: 24px 28px; }
   .posts { margin-top: 32px; }
   .posts ol { margin-top: 12px; columns: 2; column-gap: 48px; }
   .posts li { break-inside: avoid; border-top: 1px solid var(--line-2); }
   .posts a { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 12px; align-items: center; min-height: 48px; padding-block: 8px; line-height: 1.45; text-decoration: none; }
   .posts a:hover { text-decoration: underline; }
   .day { font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .move { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding-block: 28px; }
-  .move a { display: inline-flex; align-items: center; gap: .4em; min-height: 44px; }
-  @container (max-width: 800px) { .work li { grid-template-columns: minmax(0, 1fr); } .posts ol { columns: 1; } }
+  @container (max-width: 800px) { .posts ol { columns: 1; } }
+  @container (max-width: 480px) { .posts { padding: 18px 18px; } }
 </style>

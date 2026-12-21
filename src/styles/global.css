@@ -39,8 +39,8 @@
 body { --pad: max(20px, calc((100vw - 1180px) / 2)); }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: #fff; color: var(--ink); font: 400 17px/1.7 "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; word-break: keep-all; overflow-wrap: anywhere; overflow-x: clip; }
-h1, h2, h3, p, ul, ol, dl, dd, figure, table { margin: 0; padding: 0; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 17px/1.75 "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; word-break: keep-all; overflow-wrap: anywhere; overflow-x: clip; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, table { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 h1, h2, h3 { text-wrap: balance; }
 p, dd { text-wrap: pretty; }
@@ -48,12 +48,12 @@ img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 a:focus-visible, summary:focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; border-radius: 4px; }
 h1 { font-size: clamp(34px, 5vw, 58px); line-height: 1.18; letter-spacing: -.03em; font-weight: 800; }
-h2 { font-size: clamp(32px, 3.6vw, 46px); line-height: 1.25; letter-spacing: -.025em; font-weight: 800; }
+h2 { font-size: clamp(28px, 3vw, 38px); line-height: 1.25; letter-spacing: -.025em; font-weight: 800; }
 h3 { font-size: clamp(21px, 2.2vw, 26px); line-height: 1.35; letter-spacing: -.02em; font-weight: 700; }
 
 /* 안쪽 배치는 창이 아니라 본문 폭에 맞춘다 */
 main { container-type: inline-size; }
-.band { padding-block: clamp(56px, 7vw, 104px); padding-inline: var(--pad); }
+.band { padding-block: clamp(52px, 6vw, 88px); padding-inline: var(--pad); }
 .field { background: var(--field); color: var(--field-ink); border-bottom: 1px solid var(--field-line); }
 .tint { background: var(--tint); }
 .small { font-size: 15px; color: var(--muted); }
@@ -80,6 +80,23 @@ figcaption.cap { margin-top: 14px; font-size: 15px; color: var(--muted); }
 .btn.main { background: var(--accent); border-color: var(--accent); color: #10182f; }
 .btn.fill { background: var(--main); border-color: var(--main); color: #fff; }
 .btn:hover { text-decoration: underline; }
+
+/* 제목 옆에 짧은 설명이나 버튼이 붙는 머리말 */
+.sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 24px; }
+.sec-head p { color: var(--muted); margin-top: 6px; }
+/* 기술 이름 같은 짧은 낱말 */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { font-size: 15px; line-height: 1.4; padding: 5px 11px; border-radius: 999px; background: var(--tint); color: var(--main-2); font-weight: 600; }
+/* 결과 그림(Proof)을 밝은 바탕에 놓을 때 */
+.on-light { background: var(--tint); --panel: transparent; --panel-ink: var(--ink); --panel-soft: var(--muted); --panel-track: #fff; --panel-bar: var(--main-3); --step: #fff; --step-ink: var(--main); --best: var(--accent-ink); --accent: var(--mark); }
+/* 이전·다음 이동 */
+.move { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-block: 32px; }
+.move a { display: grid; gap: 2px; align-content: center; padding: 18px 22px; background: #fff; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; min-height: 44px; }
+.move a:hover b { text-decoration: underline; }
+.move span { font-size: 15px; color: var(--muted); }
+.move b { font-size: 19px; }
+.move .nx { text-align: right; }
+@container (max-width: 560px) { .move { grid-template-columns: minmax(0, 1fr); } .move .nx { text-align: left; } }
 
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 32px; }
 footer p { margin-top: 10px; }
