@@ -1,0 +1,31 @@
+---
+// docs/vad_comparison.md에 기록된 발화 구간(초)
+const total = 61.7
+const utts = [[0.93, 3.10], [3.68, 7.14], [7.74, 13.86], [16.96, 17.95], [18.56, 22.18], [25.28, 30.05], [30.85, 36.45], [37.09, 46.11], [50.24, 53.31], [53.89, 58.98], [59.58, 60.99]]
+const cuts = Array.from({ length: 12 }, (_, i) => (i + 1) * 5)
+const at = (s) => `${(s / total) * 100}%`
+---
+<figure class="panel">
+  <h2>5초마다 자르면, 말하는 도중에 끊깁니다</h2>
+  <p class="small">61.7초 시험 음성에서 Silero VAD가 찾은 발화 구간과, 5초 간격으로 자른 위치입니다.</p>
+  <div class="lane">
+    {utts.map(([a, b]) => <i style={`left:${at(a)};width:${at(b - a)}`}></i>)}
+    {cuts.map((c) => <u style={`left:${at(c)}`}></u>)}
+  </div>
+  <div class="axis"><span>0초</span><span>61.7초</span></div>
+  <ul>
+    <li><i></i>사람이 말한 구간 11개. 이 단위로 나눠 인식합니다.</li>
+    <li><u></u>5초마다 자른 위치 12곳. 정답 발화와 비교하면 이 중 8곳이 말하는 도중입니다.</li>
+  </ul>
+</figure>
+<style>
+  .lane { position: relative; height: 120px; margin-top: 32px; background: var(--tint); border-radius: 10px; }
+  .lane i { position: absolute; top: 28px; bottom: 28px; background: var(--main); border-radius: 5px; }
+  .lane u { position: absolute; top: 8px; bottom: 8px; width: 3px; margin-left: -1.5px; background: var(--mark); }
+  .axis { display: flex; justify-content: space-between; margin-top: 8px; font-size: 15px; color: var(--muted); }
+  ul { display: grid; gap: 10px; margin-top: 20px; }
+  li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: center; }
+  li i { height: 16px; background: var(--main); border-radius: 4px; }
+  li u { justify-self: center; width: 3px; height: 24px; background: var(--mark); }
+  @container (max-width: 640px) { .lane { height: 96px; } .lane u { width: 2px; } }
+</style>

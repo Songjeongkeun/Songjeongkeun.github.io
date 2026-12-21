@@ -1,0 +1,59 @@
+---
+import WithTabs from "../../layouts/WithTabs.astro"
+import { subjects } from "../../data/kdt.js"
+import posts from "../../data/kdt-posts.json"
+
+export const getStaticPaths = () => subjects.map((s, i) => ({ params: { id: s.id }, props: { s, prev: subjects[i - 1], next: subjects[i + 1] } }))
+const { s, prev, next } = Astro.props
+const groups = [["수업", posts[s.id].filter((p) => !p.extra)], ["과제와 추가 정리", posts[s.id].filter((p) => p.extra)]].filter(([, list]) => list.length)
+---
+<WithTabs title={`${s.name} | KDT 수업 | 송정근`} description={s.summary} at="kdt" current={`/kdt/${s.id}/`}>
+  <section class="head field">
+    <h1>{s.name}</h1>
+    <p>{s.summary}</p>
+    <h2>GitHub 실습 코드</h2>
+    <div class="links">{s.code.map(([t, href]) => <a class="btn" href={href}>{t}</a>)}</div>
+  </section>
+
+  <section class="band">
+    <h2>과제와 프로젝트</h2>
+    <ul class="work">{s.work.map(([t, text, label, href]) => (
+      <li><h3>{t}</h3><div><p>{text}</p><a href={href}>{label}</a></div></li>
+    ))}</ul>
+  </section>
+
+  <section class="band tint" id="posts">
+    <h2>수업을 정리한 글</h2>
+    {groups.map(([name, list]) => (
+      <div class="posts">
+        <h3>{name}</h3>
+        <ol>{list.map((p) => (
+          <li><a href={p.url}><span class="day">{p.day ? `${p.day}일차` : p.date.slice(5).replace("-", ".")}</span><span>{p.title}</span></a></li>
+        ))}</ol>
+      </div>
+    ))}
+  </section>
+
+  <nav class="band move" aria-label="이전·다음 과목">
+    {prev ? <a href={`/kdt/${prev.id}/`}>이전: <b>{prev.name}</b></a> : <a href="/kdt/">전체 수업</a>}
+    {next ? <a href={`/kdt/${next.id}/`}>다음: <b>{next.name}</b></a> : <a href="/kdt/">전체 수업</a>}
+  </nav>
+</WithTabs>
+<style>
+  .head { padding-inline: var(--pad); padding-block: clamp(36px, 5vw, 72px); }
+  .head p { margin: 14px 0 28px; font-size: 18px; color: var(--field-soft); max-width: 38em; }
+  .head h2 { font-size: 16px; letter-spacing: 0; color: var(--field-pale); margin-bottom: 10px; }
+  .work { margin-top: 24px; }
+  .work li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8px 48px; padding-block: 22px; border-top: 1px solid var(--line); }
+  .work h3, .posts h3 { font-size: 20px; }
+  .work a { display: inline-flex; align-items: center; min-height: 44px; }
+  .posts { margin-top: 32px; }
+  .posts ol { margin-top: 12px; columns: 2; column-gap: 48px; }
+  .posts li { break-inside: avoid; border-top: 1px solid var(--line-2); }
+  .posts a { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 12px; align-items: center; min-height: 48px; padding-block: 8px; line-height: 1.45; text-decoration: none; }
+  .posts a:hover { text-decoration: underline; }
+  .day { font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .move { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding-block: 28px; }
+  .move a { display: inline-flex; align-items: center; gap: .4em; min-height: 44px; }
+  @container (max-width: 800px) { .work li { grid-template-columns: minmax(0, 1fr); } .posts ol { columns: 1; } }
+</style>

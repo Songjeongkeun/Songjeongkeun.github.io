@@ -1,0 +1,121 @@
+---
+// 프로젝트 상세 페이지 5개가 함께 쓰는 틀. 글은 src/data/detail/에서 고칩니다.
+import WithTabs from "./WithTabs.astro"
+import Bars from "../components/Bars.astro"
+import Sheet from "../components/Sheet.astro"
+import { projects } from "../data/site.js"
+
+const { id, detail: d } = Astro.props
+const at = projects.findIndex((x) => x.id === id)
+const p = projects[at]
+const prev = projects[at - 1]
+const next = projects[at + 1]
+---
+<WithTabs title={`${p.name} | 송정근`} description={p.summary} at="projects" current={p.page}>
+  <section class="head field">
+    <h1>{p.name}</h1>
+    <p class="lead">{d.lead ?? p.summary}</p>
+    <dl class="facts">
+      <div><dt>기간</dt><dd>{p.period}{d.after && <><br />{d.after}</>}</dd></div>
+      <div><dt>인원</dt><dd>{p.team}</dd></div>
+      <div><dt>맡은 일</dt><dd>{p.role}</dd></div>
+      <div><dt>기술</dt><dd>{d.tech}</dd></div>
+    </dl>
+    <a class="btn" href={p.repo}>GitHub 저장소</a>
+  </section>
+
+  <div class="stage"><slot name="stage" /></div>
+
+  <section class="band why">
+    <h2>왜 만들었나</h2>
+    <div>{d.why.map((t) => <p>{t}</p>)}</div>
+  </section>
+
+  <section class="band tint">
+    <h2>어떻게 동작하나</h2>
+    <ol class="steps" style={`--n:${d.steps.length}`}>{d.steps.map(([t, s]) => <li><b>{t}</b><span class="small">{s}</span></li>)}</ol>
+    {d.back && <p class="back">{d.back}</p>}
+    <slot name="how" />
+  </section>
+
+  <section class="band">
+    <h2>내가 맡은 부분</h2>
+    <div class="mine">{d.mine.map(([k, list]) => (
+      <div>
+        <h3>{k}</h3>
+        <dl>{list.map(([t, s]) => <div><dt>{t}</dt><dd>{s}</dd></div>)}</dl>
+      </div>
+    ))}</div>
+  </section>
+
+  <section class="band tint">
+    <h2>핵심 구현과 문제 해결</h2>
+    {d.issues.map((x, i) => (
+      <article id={`issue-${i + 1}`}>
+        <h3>{x.title}</h3>
+        <div>
+          <dl>
+            <div><dt>문제</dt><dd>{x.problem}</dd></div>
+            <div><dt>해결</dt><dd>{x.fix}</dd></div>
+            <div class="res"><dt>결과</dt><dd>{x.result}</dd></div>
+          </dl>
+          {x.bars && <div class="ev"><Bars {...x.bars} /></div>}
+          {x.table && <div class="ev"><Sheet {...x.table} /></div>}
+          {x.link && <a class="code" href={`${p.repo}/blob/main/${x.link[1]}`}>{x.link[0]} 보기</a>}
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <slot />
+
+  <nav class="band tint move" aria-label="이전·다음 프로젝트">
+    {prev ? <a href={prev.page}>이전: <b>{prev.name}</b></a> : <a href="/projects/">전체 프로젝트</a>}
+    {next ? <a href={next.page}>다음: <b>{next.name}</b></a> : <a href="/projects/">전체 프로젝트</a>}
+  </nav>
+</WithTabs>
+
+<style>
+  .head { padding-inline: var(--pad); padding-top: clamp(36px, 5vw, 72px); padding-bottom: clamp(180px, 26vw, 360px); }
+  .lead { margin: 18px 0 36px; font-size: clamp(19px, 2vw, 23px); line-height: 1.55; max-width: 34em; color: var(--field-soft); }
+  .facts { display: grid; grid-template-columns: 1fr .7fr 2fr 1.6fr; gap: 24px 36px; margin-bottom: 32px; border-top: 1px solid var(--main-3); padding-top: 22px; }
+  .facts dt { font-size: 15px; color: var(--field-pale); }
+  .stage { padding-inline: var(--pad); margin-top: calc(-1 * clamp(140px, 22vw, 300px)); }
+
+  .why { display: grid; grid-template-columns: 1fr 2fr; gap: 24px 48px; }
+  .why p { font-size: clamp(18px, 1.8vw, 21px); }
+  .why p + p { margin-top: 16px; }
+
+  .steps { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 12px; margin-top: 32px; }
+  .steps li { position: relative; background: #fff; border-radius: 10px; padding: 20px 16px; }
+  .steps li:not(:last-child)::after { content: ""; position: absolute; right: -11px; top: 50%; width: 10px; height: 2px; background: var(--main); z-index: 1; }
+  .steps b, .steps span { display: block; }
+  .back { margin-top: 16px; padding: 14px 18px; border: 2px dashed var(--mark); border-radius: 10px; font-size: 16px; }
+
+  .mine { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 64px; margin-top: 32px; }
+  .mine dl div { display: grid; grid-template-columns: 7em 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .mine h3 { margin-bottom: 14px; }
+  .mine dt { font-weight: 700; }
+
+  article { display: grid; grid-template-columns: 1fr 2fr; gap: 20px 48px; padding-block: 44px; border-bottom: 1px solid var(--line-2); }
+  article:last-child { border: 0; padding-bottom: 0; }
+  article dl { display: grid; gap: 14px; }
+  article dl div { display: grid; grid-template-columns: 3.5em 1fr; gap: 12px; }
+  article dt { font-weight: 700; color: var(--muted); }
+  .res dt { color: var(--accent-ink); }
+  .res dd { font-weight: 800; font-size: 1.15em; line-height: 1.55; letter-spacing: -.01em; }
+  .ev { margin-top: 24px; }
+  .code { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; }
+
+  .move { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding-block: 28px; }
+  .move a { display: inline-flex; align-items: center; gap: .4em; min-height: 44px; }
+
+  @container (max-width: 900px) {
+    .facts { grid-template-columns: 1fr 1fr; }
+    .why, article, .mine { grid-template-columns: minmax(0, 1fr); }
+    .steps { grid-template-columns: minmax(0, 1fr); }
+    .steps li { padding: 16px 18px; }
+    .steps li:not(:last-child)::after { right: auto; left: 28px; top: auto; bottom: -11px; width: 2px; height: 10px; }
+  }
+  @container (max-width: 560px) { article dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+</style>

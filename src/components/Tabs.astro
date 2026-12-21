@@ -1,0 +1,48 @@
+---
+import { projects } from "../data/site.js"
+import { subjects } from "../data/kdt.js"
+const { at, current } = Astro.props
+const shown = at === "kdt" ? "kdt" : "projects" // 휴대폰에서 보여 줄 묶음
+const groups = [
+  { id: "projects", name: "프로젝트", tabs: [["전체 프로젝트", "/projects/"], ...projects.map((p) => [p.name, p.page])] },
+  { id: "kdt", name: "KDT 수업", tabs: [["전체 수업", "/kdt/"], ...subjects.map((s) => [s.name, `/kdt/${s.id}/`])] },
+]
+---
+<nav class="tabs" aria-label="프로젝트와 수업">
+  <div class="stick">
+    {groups.map((g) => (
+      <div class:list={["group", { off: g.id !== shown }]}>
+        <p>{g.name}</p>
+        <div class="row">{g.tabs.map(([name, href]) => <a href={href} aria-current={href === current ? "page" : undefined}>{name}</a>)}</div>
+      </div>
+    ))}
+  </div>
+</nav>
+<script>
+  // 좁은 화면에서는 지금 보는 탭이 보이게 줄을 옮긴다
+  const on = document.querySelector<HTMLElement>(".tabs [aria-current]")
+  const row = on?.parentElement
+  if (row && on) row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2
+</script>
+<style>
+  a { display: flex; align-items: center; text-decoration: none; font-size: 16px; line-height: 1.35; }
+  a:focus-visible { outline-offset: -3px; }
+
+  @media (min-width: 600px) {
+    .tabs { background: var(--tint); border-right: 1px solid var(--line); }
+    .stick { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; padding: 28px calc(var(--pad) - 12px) 36px; }
+    .group + .group { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line-2); }
+    p { padding: 0 12px 8px; font-size: 19px; font-weight: 800; letter-spacing: -.02em; color: var(--main); }
+    a { min-height: 44px; padding: 6px 12px; border-radius: 8px; font-weight: 500; }
+    a:hover { background: var(--hover); }
+    a[aria-current] { background: var(--main); color: #fff; font-weight: 700; }
+  }
+  @media (max-width: 599px) {
+    .tabs { position: sticky; top: 0; z-index: 5; background: var(--tint); border-bottom: 1px solid var(--line); }
+    .off, p { display: none; }
+    .row { position: relative; display: flex; gap: 26px; overflow-x: auto; scrollbar-width: none; padding-inline: var(--pad); }
+    .row::-webkit-scrollbar { display: none; }
+    a { flex: none; min-height: 52px; border-block: 4px solid transparent; font-weight: 500; }
+    a[aria-current] { border-bottom-color: var(--mark); font-weight: 800; }
+  }
+</style>

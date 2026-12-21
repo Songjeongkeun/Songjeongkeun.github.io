@@ -1,0 +1,28 @@
+---
+import Project from "../../layouts/Project.astro"
+import Sheet from "../../components/Sheet.astro"
+import PinguMaps from "../../components/PinguMaps.astro"
+import detail from "../../data/detail/pingu.js"
+---
+<Project id="pingu" detail={detail}>
+  <PinguMaps slot="stage" />
+  <section class="band">
+    <h2>실험 설정</h2>
+    <p class="text">비교가 공정했는지 확인할 수 있도록 설정과 모델, 평가 결과를 저장소에 함께 남겼습니다.</p>
+    <div class="gap">
+      <Sheet
+        head={["항목", "1~5번 비교", "2·4번 후속 실험"]}
+        rows={[
+          ["학습량", "모델마다 행동 40만 번", "모델마다 물리 계산 240만 번"],
+          ["초기값(시드)", "1개", "3개"],
+          ["행동 유지 시간", "0.05초", "0.05초 또는 0.1초"],
+          ["학습률", "0.0003", "0.0001"],
+          ["할인율", "1.0", "1.0"],
+          ["최종 평가", "모델마다 100판", "모델마다 100판"],
+          ["보존한 모델", "10개", "18개"],
+        ]}
+        note="두 실험은 학습량과 설정이 달라, 성공률을 서로 직접 비교하지 않았습니다."
+      />
+    </div>
+  </section>
+</Project>

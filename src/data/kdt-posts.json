@@ -1,0 +1,846 @@
+{
+ "python": [
+  {
+   "date": "2026-05-19",
+   "url": "https://velog.io/@j_keun/1%EC%9D%BC%EC%B0%A8-OT",
+   "day": "1",
+   "title": "과정 안내(OT)"
+  },
+  {
+   "date": "2026-05-20",
+   "url": "https://velog.io/@j_keun/2%EC%9D%BC%EC%B0%A8-Python",
+   "day": "2",
+   "title": "Python 시작과 개발 환경"
+  },
+  {
+   "date": "2026-05-21",
+   "url": "https://velog.io/@j_keun/3%EC%9D%BC%EC%B0%A8-Python",
+   "day": "3",
+   "title": "변수와 문자열"
+  },
+  {
+   "date": "2026-05-23",
+   "url": "https://velog.io/@j_keun/%EA%B3%BC%EC%A0%9C1-%EC%BB%B4%ED%93%A8%ED%84%B0%EC%9D%98-%EC%88%AB%EC%9E%90-%ED%91%9C%ED%98%84-%EB%B0%A9%EB%B2%95",
+   "title": "컴퓨터의 숫자 표현 방법",
+   "extra": true
+  },
+  {
+   "date": "2026-05-23",
+   "url": "https://velog.io/@j_keun/4%EC%9D%BC%EC%B0%A8-Python",
+   "day": "4",
+   "title": "입출력, 연산자, 리스트"
+  },
+  {
+   "date": "2026-05-26",
+   "url": "https://velog.io/@j_keun/5%EC%9D%BC%EC%B0%A8-Python",
+   "day": "5",
+   "title": "튜플, 세트, 딕셔너리와 조건문"
+  },
+  {
+   "date": "2026-05-27",
+   "url": "https://velog.io/@j_keun/6%EC%9D%BC%EC%B0%A8-1-python",
+   "day": "6-1",
+   "title": "반복문과 컴프리헨션"
+  },
+  {
+   "date": "2026-05-27",
+   "url": "https://velog.io/@j_keun/6%EC%9D%BC%EC%B0%A8-2-Python",
+   "day": "6-2",
+   "title": "사용자 정의 함수와 변수의 범위"
+  },
+  {
+   "date": "2026-05-28",
+   "url": "https://velog.io/@j_keun/7%EC%9D%BC%EC%B0%A8-1-Python",
+   "day": "7-1",
+   "title": "콜백 함수와 람다 함수"
+  },
+  {
+   "date": "2026-05-28",
+   "url": "https://velog.io/@j_keun/7%EC%9D%BC%EC%B0%A8-2-Python",
+   "day": "7-2",
+   "title": "클래스와 객체"
+  },
+  {
+   "date": "2026-05-28",
+   "url": "https://velog.io/@j_keun/7%EC%9D%BC%EC%B0%A8-3-Python",
+   "day": "7-3",
+   "title": "캡슐화, 상속, 오버라이딩"
+  },
+  {
+   "date": "2026-05-29",
+   "url": "https://velog.io/@j_keun/8%EC%9D%BC%EC%B0%A8-1-Python",
+   "day": "8-1",
+   "title": "다형성과 추상화"
+  },
+  {
+   "date": "2026-05-29",
+   "url": "https://velog.io/@j_keun/8%EC%9D%BC%EC%B0%A8-2-Python",
+   "day": "8-2",
+   "title": "예외 처리"
+  },
+  {
+   "date": "2026-05-29",
+   "url": "https://velog.io/@j_keun/8%EC%9D%BC%EC%B0%A8-3-Python",
+   "day": "8-3",
+   "title": "매직 메서드와 제너레이터"
+  },
+  {
+   "date": "2026-05-31",
+   "url": "https://velog.io/@j_keun/%EA%B3%BC%EC%A0%9C-2-z1n8mpbn",
+   "title": "배열, 큐, 스택",
+   "extra": true
+  },
+  {
+   "date": "2026-06-01",
+   "url": "https://velog.io/@j_keun/%EA%B3%BC%EC%A0%9C3-%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0-%EC%A1%B0%EC%82%AC-%EB%B0%8F-%EA%B5%AC%ED%98%84-%EA%B3%BC%EC%A0%9C-%EB%A7%81%ED%81%AC%EB%93%9C-%EB%A6%AC%EC%8A%A4%ED%8A%B8",
+   "title": "Linked List",
+   "extra": true
+  },
+  {
+   "date": "2026-06-03",
+   "url": "https://velog.io/@j_keun/%EA%B3%BC%EC%A0%9C-4-Tree",
+   "title": "Tree",
+   "extra": true
+  },
+  {
+   "date": "2026-06-03",
+   "url": "https://velog.io/@j_keun/%EA%B3%BC%EC%A0%9C4-%EC%9D%B4%EC%A7%84%ED%8A%B8%EB%A6%AC-%EC%9D%B4%EC%A7%84%ED%83%90%EC%83%89%ED%8A%B8%EB%A6%AC",
+   "title": "이진트리, 이진탐색트리",
+   "extra": true
+  },
+  {
+   "date": "2026-06-04",
+   "url": "https://velog.io/@j_keun/%EA%B3%BC%EC%A0%9C5-Hash-Table",
+   "title": "Hash Table",
+   "extra": true
+  },
+  {
+   "date": "2026-06-04",
+   "url": "https://velog.io/@j_keun/%ED%95%B4%EC%8B%9C-%ED%85%8C%EC%9D%B4%EB%B8%94%EC%9D%98-%EC%B6%A9%EB%8F%8C-%ED%95%B4%EA%B2%B0-%EB%B0%A9%EC%8B%9D-Chaining",
+   "title": "해시 테이블의 충돌 해결 방식: Chaining",
+   "extra": true
+  },
+  {
+   "date": "2026-06-06",
+   "url": "https://velog.io/@j_keun/%EA%B3%BC%EC%A0%9C-6-%EC%8B%9C%EA%B0%84-%EB%B3%B5%EC%9E%A1%EB%8F%84-Time-Complexity-%EC%99%80-%EA%B3%B5%EA%B0%84-%EB%B3%B5%EC%9E%A1%EB%8F%84-Space-Complexity",
+   "title": "시간 복잡도 (Time Complexity) 와 공간 복잡도 (Space Complexity)",
+   "extra": true
+  },
+  {
+   "date": "2026-06-06",
+   "url": "https://velog.io/@j_keun/%ED%95%B4%EC%8B%9C-%ED%85%8C%EC%9D%B4%EB%B8%94%EC%9D%98-%EC%B6%A9%EB%8F%8C-%ED%95%B4%EA%B2%B0-%EB%B0%A9%EC%8B%9D-Open-AddressingLinear-Probing",
+   "title": "해시 테이블의 충돌 해결 방식: Open Addressing(Linear Probing)",
+   "extra": true
+  },
+  {
+   "date": "2026-06-07",
+   "url": "https://velog.io/@j_keun/%ED%95%B4%EC%8B%9C-%ED%85%8C%EC%9D%B4%EB%B8%94%EC%9D%98-%EC%B6%A9%EB%8F%8C-%ED%95%B4%EA%B2%B0-%EB%B0%A9%EC%8B%9D-Open-Addressing-Quadratic-Probing",
+   "title": "해시 테이블의 충돌 해결 방식: Open Addressing (Quadratic Probing)",
+   "extra": true
+  },
+  {
+   "date": "2026-06-07",
+   "url": "https://velog.io/@j_keun/%ED%95%B4%EC%8B%9C-%ED%85%8C%EC%9D%B4%EB%B8%94%EC%9D%98-%EC%B6%A9%EB%8F%8C-%ED%95%B4%EA%B2%B0-%EB%B0%A9%EC%8B%9D-Open-Addressing-Double-Hashing",
+   "title": "해시 테이블의 충돌 해결 방식: Open Addressing (Double Hashing)",
+   "extra": true
+  },
+  {
+   "date": "2026-06-08",
+   "url": "https://velog.io/@j_keun/%EA%B3%BC%EC%A0%9C-7-%ED%9E%99Heap-b55dj9hc",
+   "title": "힙(Heap)",
+   "extra": true
+  },
+  {
+   "date": "2026-06-10",
+   "url": "https://velog.io/@j_keun/%EA%B3%BC%EC%A0%9C-8-%EA%B8%B0%EB%B3%B8-%EC%A0%95%EB%A0%AC-%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98",
+   "title": "기본 정렬 알고리즘",
+   "extra": true
+  },
+  {
+   "date": "2026-06-11",
+   "url": "https://velog.io/@j_keun/%EA%B3%BC%EC%A0%9C-9-%EB%B3%91%ED%95%A9-%EC%A0%95%EB%A0%AC-%ED%80%B5-%EC%A0%95%EB%A0%AC%EA%B3%BC-%EC%9E%AC%EA%B7%80-%ED%95%A8%EC%88%98-itxd0tyv",
+   "title": "병합 정렬, 퀵 정렬과 재귀 함수",
+   "extra": true
+  },
+  {
+   "date": "2026-06-16",
+   "url": "https://velog.io/@j_keun/%EA%B3%BC%EC%A0%9C-10-%ED%83%90%EC%83%89-%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98Search-Algorithm",
+   "title": "탐색 알고리즘(Search Algorithm)",
+   "extra": true
+  },
+  {
+   "date": "2026-06-22",
+   "url": "https://velog.io/@j_keun/%EA%B3%BC%EC%A0%9C-Greedy-%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98",
+   "title": "Greedy 알고리즘",
+   "extra": true
+  },
+  {
+   "date": "2026-06-23",
+   "url": "https://velog.io/@j_keun/%EA%B3%BC%EC%A0%9C-%EB%8B%A4%EC%9D%B5%EC%8A%A4%ED%8A%B8%EB%9D%BCDijkstra-%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98",
+   "title": "다익스트라(Dijkstra) 알고리즘",
+   "extra": true
+  }
+ ],
+ "data": [
+  {
+   "date": "2026-06-01",
+   "url": "https://velog.io/@j_keun/9%EC%9D%BC%EC%B0%A8-1-Python-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B6%84%EC%84%9D",
+   "day": "9-1",
+   "title": "모듈, 패키지, 가상환경"
+  },
+  {
+   "date": "2026-06-01",
+   "url": "https://velog.io/@j_keun/9%EC%9D%BC%EC%B0%A8-2-Python-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B6%84%EC%84%9D",
+   "day": "9-2",
+   "title": "NumPy 배열과 행렬 연산"
+  },
+  {
+   "date": "2026-06-03",
+   "url": "https://velog.io/@j_keun/10%EC%9D%BC%EC%B0%A8-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B6%84%EC%84%9D",
+   "day": "10",
+   "title": "Pandas 기본"
+  },
+  {
+   "date": "2026-06-04",
+   "url": "https://velog.io/@j_keun/Mac-%EC%97%90-MySQL-%EA%B3%BC-Workbench-%EC%84%A4%EC%B9%98-%EB%B0%8F-%EC%84%A4%EC%A0%95",
+   "title": "Mac 에 MySQL 과 Workbench 설치 및 설정",
+   "extra": true
+  },
+  {
+   "date": "2026-06-04",
+   "url": "https://velog.io/@j_keun/11%EC%9D%BC%EC%B0%A8-Data-Analysis",
+   "day": "11",
+   "title": "MySQL 테이블과 제약조건"
+  },
+  {
+   "date": "2026-06-05",
+   "url": "https://velog.io/@j_keun/12%EC%9D%BC%EC%B0%A8-Data-Analysis",
+   "day": "12",
+   "title": "MySQL 조회, 정규화, JOIN"
+  },
+  {
+   "date": "2026-06-08",
+   "url": "https://velog.io/@j_keun/13%EC%9D%BC%EC%B0%A8-Data-Analysis",
+   "day": "13",
+   "title": "서브쿼리와 MySQL 함수"
+  },
+  {
+   "date": "2026-06-09",
+   "url": "https://velog.io/@j_keun/14%EC%9D%BC%EC%B0%A8-Data-Analysis",
+   "day": "14",
+   "title": "MySQL 뷰"
+  },
+  {
+   "date": "2026-06-09",
+   "url": "https://velog.io/@j_keun/Python%EA%B3%BC-MySQL-%EC%97%B0%EB%8F%99%ED%95%98%EA%B8%B0",
+   "title": "Python과 MySQL 연동",
+   "extra": true
+  },
+  {
+   "date": "2026-06-09",
+   "url": "https://velog.io/@j_keun/MySQL%EC%9D%84-%ED%99%9C%EC%9A%A9%ED%95%9C-Python-%EB%8B%A8%EC%96%B4%EC%9E%A5-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8",
+   "title": "MySQL을 활용한 단어장 프로그램",
+   "extra": true
+  },
+  {
+   "date": "2026-06-24",
+   "url": "https://velog.io/@j_keun/25%EC%9D%BC%EC%B0%A8-Crawling",
+   "day": "25",
+   "title": "BeautifulSoup 웹 크롤링"
+  },
+  {
+   "date": "2026-06-25",
+   "url": "https://velog.io/@j_keun/26%EC%9D%BC%EC%B0%A8-Crawling",
+   "day": "26",
+   "title": "Selenium 동적 페이지 크롤링"
+  },
+  {
+   "date": "2026-07-30",
+   "url": "https://velog.io/@j_keun/42%EC%9D%BC%EC%B0%A8-Matplotlib%EC%99%80-Online-Retail-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%B6%84%EC%84%9D",
+   "day": "42",
+   "title": "Matplotlib와 Online Retail 데이터 분석"
+  },
+  {
+   "date": "2026-08-04",
+   "url": "https://velog.io/@j_keun/43%EC%9D%BC%EC%B0%A8-%ED%94%84%EB%9E%9C%EC%B0%A8%EC%9D%B4%EC%A6%88-%EC%9E%85%EC%A0%90-%EC%A0%84%EB%9E%B5-%EB%B6%84%EC%84%9D-3gxkb1ob",
+   "day": "43",
+   "title": "프랜차이즈 입점 전략 분석"
+  },
+  {
+   "date": "2026-08-06",
+   "url": "https://velog.io/@j_keun/44%EC%9D%BC%EC%B0%A8-%EC%84%9C%EC%9A%B8%EC%8B%9C-%EA%B3%B5%EA%B3%B5%EC%9E%90%EC%A0%84%EA%B1%B0-%EC%8B%A4%EC%8B%9C%EA%B0%84-%EB%8C%80%EC%97%AC%EC%A0%95%EB%B3%B4-API",
+   "day": "44",
+   "title": "서울시 공공자전거 실시간 대여정보 API"
+  }
+ ],
+ "web": [
+  {
+   "date": "2026-06-10",
+   "url": "https://velog.io/@j_keun/15%EC%9D%BC%EC%B0%A8-HTML%EA%B3%BC-CSS-%EA%B8%B0%EC%B4%88-%EC%A0%95%EB%A6%AC",
+   "day": "15",
+   "title": "HTML과 CSS 기초 정리"
+  },
+  {
+   "date": "2026-06-11",
+   "url": "https://velog.io/@j_keun/16%EC%9D%BC%EC%B0%A8-HTML-%ED%91%9C%EC%99%80-CSS-%EB%A0%88%EC%9D%B4%EC%95%84%EC%9B%83-%EC%A0%95%EB%A6%AC",
+   "day": "16",
+   "title": "HTML 표와 CSS 레이아웃 정리"
+  },
+  {
+   "date": "2026-06-14",
+   "url": "https://velog.io/@j_keun/17%EC%9D%BC%EC%B0%A8-Flexbox-Grid%EC%99%80-CSS-%ED%9A%A8%EA%B3%BC-%EC%A0%95%EB%A6%AC",
+   "day": "17",
+   "title": "Flexbox, Grid와 CSS 효과 정리"
+  },
+  {
+   "date": "2026-06-15",
+   "url": "https://velog.io/@j_keun/18%EC%9D%BC%EC%B0%A8-Git%EA%B3%BC-GitHub-%EA%B8%B0%EC%B4%88-%EC%A0%95%EB%A6%AC",
+   "day": "18",
+   "title": "Git과 GitHub 기초 정리"
+  },
+  {
+   "date": "2026-06-15",
+   "url": "https://velog.io/@j_keun/18%EC%9D%BC%EC%B0%A8-JavaScript-%EA%B8%B0%EC%B4%88",
+   "day": "18",
+   "title": "JavaScript 기초"
+  },
+  {
+   "date": "2026-06-16",
+   "url": "https://velog.io/@j_keun/19%EC%9D%BC%EC%B0%A8-JavaScript-%EA%B8%B0%EC%B4%88-2",
+   "day": "19",
+   "title": "JavaScript 연산자, 함수, 배열"
+  },
+  {
+   "date": "2026-06-17",
+   "url": "https://github.com/Songjeongkeun/KDT/blob/main/%EA%B0%95%EC%9D%98%20%EC%A0%95%EB%A6%AC/%5B20%EC%9D%BC%EC%B0%A8%5D%20JavaScript%20.md",
+   "day": "20",
+   "title": "JavaScript 객체와 클래스"
+  },
+  {
+   "date": "2026-06-19",
+   "url": "https://velog.io/@j_keun/21%EC%9D%BC%EC%B0%A8-JavaScript",
+   "day": "21",
+   "title": "DOM과 비동기 처리"
+  },
+  {
+   "date": "2026-06-22",
+   "url": "https://velog.io/@j_keun/23%EC%9D%BC%EC%B0%A8-JavaScript",
+   "day": "23",
+   "title": "정규식과 회원가입 검증"
+  },
+  {
+   "date": "2026-06-23",
+   "url": "https://velog.io/@j_keun/24%EC%9D%BC%EC%B0%A8-JavaScript",
+   "day": "24",
+   "title": "TODO 앱과 브라우저 저장소"
+  },
+  {
+   "date": "2026-06-26",
+   "url": "https://velog.io/@j_keun/27%EC%9D%BC%EC%B0%A8-Node.js",
+   "day": "27",
+   "title": "Node.js 서버와 Express"
+  },
+  {
+   "date": "2026-06-29",
+   "url": "https://velog.io/@j_keun/28%EC%9D%BC%EC%B0%A8-Node.js",
+   "day": "28",
+   "title": "게시물 CRUD와 REST API"
+  },
+  {
+   "date": "2026-07-01",
+   "url": "https://velog.io/@j_keun/30%EC%9D%BC%EC%B0%A8-Node.js-MongoDB",
+   "day": "30",
+   "title": "MongoDB와 메모 API"
+  },
+  {
+   "date": "2026-07-02",
+   "url": "https://velog.io/@j_keun/31%EC%9D%BC%EC%B0%A8-XProject-1%EC%9D%BC%EC%B0%A8-%EC%A0%95%EB%A6%AC",
+   "day": "31",
+   "title": "X Project: 서버 구조와 JWT 인증"
+  },
+  {
+   "date": "2026-07-05",
+   "url": "https://velog.io/@j_keun/32%EC%9D%BC%EC%B0%A8-XProject-2%EC%9D%BC%EC%B0%A8-%EC%A0%95%EB%A6%AC",
+   "day": "32",
+   "title": "X Project: 게시글 기능"
+  },
+  {
+   "date": "2026-07-06",
+   "url": "https://velog.io/@j_keun/33%EC%9D%BC%EC%B0%A8-Socket.IO",
+   "day": "33",
+   "title": "Socket.IO 실시간 채팅"
+  },
+  {
+   "date": "2026-07-15",
+   "url": "https://velog.io/@j_keun/35%EC%9D%BC%EC%B0%A8-React",
+   "day": "35",
+   "title": "React 컴포넌트와 상태"
+  },
+  {
+   "date": "2026-07-15",
+   "url": "https://velog.io/@j_keun/36%EC%9D%BC%EC%B0%A8-React",
+   "day": "36",
+   "title": "커스텀 Hook과 useReducer"
+  },
+  {
+   "date": "2026-07-17",
+   "url": "https://velog.io/@j_keun/37%EC%9D%BC%EC%B0%A8-React",
+   "day": "37",
+   "title": "Context API와 React Router"
+  },
+  {
+   "date": "2026-07-21",
+   "url": "https://velog.io/@j_keun/38%EC%9D%BC%EC%B0%A8-React-TodoList-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%A0%95%EB%A6%AC",
+   "day": "38",
+   "title": "React TodoList 프로젝트 정리"
+  },
+  {
+   "date": "2026-07-21",
+   "url": "https://velog.io/@j_keun/39%EC%9D%BC%EC%B0%A8-React-CRUD-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%A0%95%EB%A6%AC",
+   "day": "39",
+   "title": "React CRUD 프로젝트 정리"
+  },
+  {
+   "date": "2026-07-27",
+   "url": "https://velog.io/@j_keun/40%EC%9D%BC%EC%B0%A8-FastAPI-%EA%B8%B0%EC%B4%88-%EC%A0%95%EB%A6%AC",
+   "day": "40",
+   "title": "FastAPI 기초 정리"
+  },
+  {
+   "date": "2026-07-27",
+   "url": "https://velog.io/@j_keun/41%EC%9D%BC%EC%B0%A8-GPT-API%EC%99%80-Gradio-%EC%A0%95%EB%A6%AC",
+   "day": "41",
+   "title": "GPT API와 Gradio 정리"
+  }
+ ],
+ "ml": [
+  {
+   "date": "2026-08-06",
+   "url": "https://velog.io/@j_keun/44%EC%9D%BC%EC%B0%A8-%EB%A8%B8%EC%8B%A0%EB%9F%AC%EB%8B%9D-%EA%B8%B0%EC%B4%88",
+   "day": "45",
+   "title": "머신러닝 기초"
+  },
+  {
+   "date": "2026-08-06",
+   "url": "https://velog.io/@j_keun/46%EC%9D%BC%EC%B0%A8-%EC%82%AC%EC%9D%B4%ED%82%B7%EB%9F%B0%EA%B3%BC-%EC%A3%BC%ED%83%9D-%EC%9E%84%EB%8C%80%EB%A3%8C-%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%85%8B-%ED%83%90%EC%83%89",
+   "day": "46",
+   "title": "사이킷런과 주택 임대료 데이터셋 탐색"
+  },
+  {
+   "date": "2026-08-06",
+   "url": "https://velog.io/@j_keun/47%EC%9D%BC%EC%B0%A8-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%A0%84%EC%B2%98%EB%A6%AC%EC%99%80-%ED%9A%8C%EA%B7%80-%EC%9E%90%EC%A0%84%EA%B1%B0-%EC%88%98%EC%9A%94-%EB%B6%84%EC%84%9D",
+   "day": "47",
+   "title": "데이터 전처리와 회귀, 자전거 수요 분석"
+  },
+  {
+   "date": "2026-08-14",
+   "url": "https://velog.io/@j_keun/48%EC%9D%BC%EC%B0%A8-%EC%9E%90%EC%A0%84%EA%B1%B0-%EC%88%98%EC%9A%94-%ED%9A%8C%EA%B7%80-%EB%AA%A8%EB%8D%B8-%ED%8F%89%EA%B0%80%EC%99%80-%ED%95%B4%EC%84%9D",
+   "day": "48",
+   "title": "자전거 수요 회귀 모델 평가와 해석"
+  },
+  {
+   "date": "2026-08-15",
+   "url": "https://velog.io/@j_keun/49%EC%9D%BC%EC%B0%A8-%ED%98%B8%ED%85%94-%EC%98%88%EC%95%BD-%EC%B7%A8%EC%86%8C-%EC%98%88%EC%B8%A1%EA%B3%BC-%EB%B6%84%EB%A5%98-%EB%AA%A8%EB%8D%B8-%ED%8F%89%EA%B0%80",
+   "day": "49",
+   "title": "호텔 예약 취소 예측과 분류 모델 평가"
+  },
+  {
+   "date": "2026-08-15",
+   "url": "https://velog.io/@j_keun/50%EC%9D%BC%EC%B0%A8-PyTorch-%ED%85%90%EC%84%9C%EC%99%80-%EC%9E%90%EB%8F%99-%EB%AF%B8%EB%B6%84-%EC%84%A0%ED%98%95-%ED%9A%8C%EA%B7%80-%EA%B5%AC%ED%98%84",
+   "day": "50",
+   "title": "PyTorch 텐서와 자동 미분, 선형 회귀 구현"
+  },
+  {
+   "date": "2026-08-18",
+   "url": "https://velog.io/@j_keun/51%EC%9D%BC%EC%B0%A8-PyTorch-%EB%85%BC%EB%A6%AC-%ED%9A%8C%EA%B7%80%EC%99%80-%EC%86%90%EA%B8%80%EC%94%A8-%EC%88%AB%EC%9E%90-%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%85%8B",
+   "day": "51",
+   "title": "PyTorch 논리 회귀와 손글씨 숫자 데이터셋"
+  },
+  {
+   "date": "2026-08-19",
+   "url": "https://velog.io/@j_keun/52%EC%9D%BC%EC%B0%A8-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%A6%9D%EA%B0%95%EA%B3%BC-%ED%8D%BC%EC%85%89%ED%8A%B8%EB%A1%A0-%EB%8B%A4%EC%B8%B5-%ED%8D%BC%EC%85%89%ED%8A%B8%EB%A1%A0",
+   "day": "52",
+   "title": "데이터 증강과 퍼셉트론, 다층 퍼셉트론"
+  },
+  {
+   "date": "2026-08-20",
+   "url": "https://velog.io/@j_keun/53%EC%9D%BC%EC%B0%A8-CNN%EC%9D%98-%EA%B5%AC%EC%A1%B0%EC%99%80-%ED%95%A9%EC%84%B1%EA%B3%B1-%ED%92%80%EB%A7%81",
+   "day": "53",
+   "title": "CNN의 구조와 합성곱, 풀링"
+  },
+  {
+   "date": "2026-08-23",
+   "url": "https://velog.io/@j_keun/54%EC%9D%BC%EC%B0%A8-%EC%86%90%EA%B8%80%EC%94%A8-%EB%8F%84%ED%98%95-%EB%B6%84%EB%A5%98%EC%99%80-CNN-%ED%95%99%EC%8A%B5-%EA%B3%BC%EC%A0%95-q7u7m4xj",
+   "day": "54",
+   "title": "손글씨 도형 분류와 CNN 학습 과정"
+  },
+  {
+   "date": "2026-08-24",
+   "url": "https://velog.io/@j_keun/55%EC%9D%BC%EC%B0%A8-AlexNet%EA%B3%BC-CIFAR-10-%EC%BB%AC%EB%9F%AC-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%B6%84%EB%A5%98",
+   "day": "55",
+   "title": "AlexNet과 CIFAR-10 컬러 이미지 분류"
+  },
+  {
+   "date": "2026-08-26",
+   "url": "https://velog.io/@j_keun/56%EC%9D%BC%EC%B0%A8-AlexNet-%ED%95%99%EC%8A%B5-%EB%A3%A8%ED%94%84%EC%99%80-%EB%AA%A8%EB%8D%B8-%EC%84%B1%EB%8A%A5-%ED%8F%89%EA%B0%80",
+   "day": "56",
+   "title": "AlexNet 학습 루프와 모델 성능 평가"
+  },
+  {
+   "date": "2026-08-26",
+   "url": "https://velog.io/@j_keun/57%EC%9D%BC%EC%B0%A8-%EC%A0%84%EC%9D%B4-%ED%95%99%EC%8A%B5%EC%9C%BC%EB%A1%9C-%EC%97%90%EC%9D%BC%EB%A6%AC%EC%96%B8%EA%B3%BC-%ED%94%84%EB%A0%88%EB%8D%B0%ED%84%B0-%EC%9D%B4%EC%A7%84-%EB%B6%84%EB%A5%98",
+   "day": "57",
+   "title": "전이 학습으로 에이리언과 프레데터 이진 분류"
+  },
+  {
+   "date": "2026-08-30",
+   "url": "https://velog.io/@j_keun/AlexNet-%EB%85%BC%EB%AC%B8-%EB%A6%AC%EB%B7%B0",
+   "title": "AlexNet 논문 리뷰",
+   "extra": true
+  }
+ ],
+ "cv": [
+  {
+   "date": "2026-08-30",
+   "url": "https://velog.io/@j_keun/58%EC%9D%BC%EC%B0%A8-%EC%BB%B4%ED%93%A8%ED%84%B0-%EB%B9%84%EC%A0%84%EA%B3%BC-OpenCV",
+   "day": "58",
+   "title": "컴퓨터 비전과 OpenCV"
+  },
+  {
+   "date": "2026-08-30",
+   "url": "https://velog.io/@j_keun/59%EC%9D%BC%EC%B0%A8-OpenCV-%EC%98%81%EC%83%81-%EC%9E%85%EC%B6%9C%EB%A0%A5%EA%B3%BC-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%82%B0%EC%88%A0-%EC%97%B0%EC%82%B0",
+   "day": "59",
+   "title": "OpenCV 영상 입출력과 이미지 산술 연산"
+  },
+  {
+   "date": "2026-08-31",
+   "url": "https://velog.io/@j_keun/OpenCV-%ED%9E%88%EC%8A%A4%ED%86%A0%EA%B7%B8%EB%9E%A8-%ED%8F%89%ED%99%9C%ED%99%94%EC%99%80-HSV-%ED%81%AC%EB%A1%9C%EB%A7%88%ED%82%A4",
+   "title": "OpenCV 히스토그램 평활화와 HSV, 크로마키",
+   "extra": true
+  },
+  {
+   "date": "2026-09-01",
+   "url": "https://velog.io/@j_keun/61%EC%9D%BC%EC%B0%A8-OpenCV-ROI-%EC%9D%B4%EC%A7%84%ED%99%94%EC%99%80-%EA%B8%B0%ED%95%98-%EB%B3%80%ED%99%98",
+   "day": "61",
+   "title": "OpenCV ROI, 이진화와 기하 변환"
+  },
+  {
+   "date": "2026-09-02",
+   "url": "https://velog.io/@j_keun/62%EC%9D%BC%EC%B0%A8-OpenCV-%EB%AA%85%ED%95%A8-%EB%B3%B4%EC%A0%95-%EB%B8%94%EB%9F%AC%EB%A7%81%EA%B3%BC-%EB%AA%A8%ED%8F%B4%EB%A1%9C%EC%A7%80",
+   "day": "62",
+   "title": "OpenCV 명함 보정, 블러링과 모폴로지"
+  },
+  {
+   "date": "2026-09-06",
+   "url": "https://velog.io/@j_keun/63%EC%9D%BC%EC%B0%A8-OpenCV-%EC%97%B0%EA%B2%B0-%EC%9A%94%EC%86%8C-%EC%9C%A4%EA%B3%BD%EC%84%A0%EA%B3%BC-%EB%8F%84%ED%98%95-%EB%B6%84%EB%A5%98",
+   "day": "63",
+   "title": "OpenCV 연결 요소, 윤곽선과 도형 분류"
+  },
+  {
+   "date": "2026-09-06",
+   "url": "https://velog.io/@j_keun/64%EC%9D%BC%EC%B0%A8-%EA%B0%9D%EC%B2%B4-%ED%83%90%EC%A7%80%EC%99%80-YOLO-VOC-%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%85%8B-%EB%B3%80%ED%99%98",
+   "day": "64",
+   "title": "객체 탐지와 YOLO, VOC 데이터셋 변환"
+  },
+  {
+   "date": "2026-09-09",
+   "url": "https://velog.io/@j_keun/66%EC%9D%BC%EC%B0%A8-YOLO-%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%85%8B-%EC%84%A4%EC%A0%95-%ED%95%99%EC%8A%B5%EA%B3%BC-%EC%84%B1%EB%8A%A5-%ED%8F%89%EA%B0%80",
+   "day": "66",
+   "title": "YOLO 데이터셋 설정, 학습과 성능 평가"
+  },
+  {
+   "date": "2026-09-14",
+   "url": "https://velog.io/@j_keun/67%EC%9D%BC%EC%B0%A8-YOLO-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EC%84%B8%EA%B7%B8%EB%A9%98%ED%85%8C%EC%9D%B4%EC%85%98%EA%B3%BC-COCO-%EB%9D%BC%EB%B2%A8-%EB%B3%80%ED%99%98",
+   "day": "67",
+   "title": "YOLO 인스턴스 세그멘테이션과 COCO 라벨 변환"
+  },
+  {
+   "date": "2026-10-11",
+   "url": "https://velog.io/@j_keun/YOLO11%EB%A1%9C-%EC%9D%B4%EC%95%88%EB%A5%98-CCTV-%EA%B0%9D%EC%B2%B4-%ED%83%90%EC%A7%80%ED%95%98%EA%B8%B0",
+   "title": "YOLO11로 이안류 CCTV 객체 탐지하기",
+   "extra": true
+  }
+ ],
+ "nlp": [
+  {
+   "date": "2026-09-27",
+   "url": "https://velog.io/@j_keun/68%EC%9D%BC%EC%B0%A8-%EC%9E%90%EC%97%B0%EC%96%B4-%EC%B2%98%EB%A6%AC-%EA%B8%B0%EC%B4%88%EC%99%80-%ED%86%A0%ED%81%B0%ED%99%94-6va8r19g",
+   "day": "68",
+   "title": "자연어 처리 기초와 토큰화"
+  },
+  {
+   "date": "2026-09-29",
+   "url": "https://velog.io/@j_keun/69%EC%9D%BC%EC%B0%A8-%ED%85%8D%EC%8A%A4%ED%8A%B8-%EB%B2%A1%ED%84%B0%ED%99%94%EC%99%80-RNN-%EC%8B%9C%EA%B3%84%EC%97%B4-%EC%98%88%EC%B8%A1",
+   "day": "69",
+   "title": "텍스트 벡터화와 RNN 시계열 예측"
+  },
+  {
+   "date": "2026-09-30",
+   "url": "https://velog.io/@j_keun/70%EC%9D%BC%EC%B0%A8-LSTM-GRU%EC%99%80-%ED%8A%B8%EB%9E%9C%EC%8A%A4%ED%8F%AC%EB%A8%B8%EC%9D%98-Attention",
+   "day": "70",
+   "title": "LSTM, GRU와 트랜스포머의 Attention"
+  },
+  {
+   "date": "2026-10-01",
+   "url": "https://velog.io/@j_keun/71%EC%9D%BC%EC%B0%A8-Transformer-%EA%B5%AC%EC%A1%B0%EC%99%80-AutoEncoder",
+   "day": "71",
+   "title": "Transformer 구조와 AutoEncoder"
+  },
+  {
+   "date": "2026-10-02",
+   "url": "https://velog.io/@j_keun/72%EC%9D%BC%EC%B0%A8-Denoising-AutoEncoder-VAE%EC%99%80-GAN",
+   "day": "72",
+   "title": "Denoising AutoEncoder, VAE와 GAN"
+  },
+  {
+   "date": "2026-10-05",
+   "url": "https://velog.io/@j_keun/LSTM-%EB%85%BC%EB%AC%B8-%EB%A6%AC%EB%B7%B0",
+   "title": "LSTM 논문 리뷰",
+   "extra": true
+  },
+  {
+   "date": "2026-10-05",
+   "url": "https://velog.io/@j_keun/LSTM-%EB%85%BC%EB%AC%B8-%EA%B3%BC%EC%A0%9C",
+   "title": "LSTM 논문 과제",
+   "extra": true
+  },
+  {
+   "date": "2026-10-06",
+   "url": "https://velog.io/@j_keun/73%EC%9D%BC%EC%B0%A8-PLM%EA%B3%BC-KLUE-BERT-%EB%A9%80%ED%8B%B0%EB%9D%BC%EB%B2%A8-%EB%B6%84%EB%A5%98",
+   "day": "73",
+   "title": "PLM과 KLUE-BERT 멀티라벨 분류"
+  },
+  {
+   "date": "2026-10-07",
+   "url": "https://velog.io/@j_keun/74%EC%9D%BC%EC%B0%A8-Vision-Transformer%EC%99%80-%EB%B2%88%ED%98%B8%ED%8C%90-%EC%88%AB%EC%9E%90-%EB%B6%84%EB%A5%98-%EC%A4%80%EB%B9%84",
+   "day": "74",
+   "title": "Vision Transformer와 번호판 숫자 분류 준비"
+  },
+  {
+   "date": "2026-10-07",
+   "url": "https://velog.io/@j_keun/Attention-Is-All-You-Need-%EB%85%BC%EB%AC%B8-%EB%A6%AC%EB%B7%B0",
+   "title": "Attention Is All You Need 논문 리뷰",
+   "extra": true
+  },
+  {
+   "date": "2026-10-10",
+   "url": "https://velog.io/@j_keun/Attention-Is-All-You-Need-%EA%B3%BC%EC%A0%9C",
+   "title": "Attention Is All You Need 과제",
+   "extra": true
+  },
+  {
+   "date": "2026-10-11",
+   "url": "https://velog.io/@j_keun/75%EC%9D%BC%EC%B0%A8-ViT-%EB%B2%88%ED%98%B8%ED%8C%90-%EB%B6%84%EB%A5%98%EC%99%80-%EB%A9%80%ED%8B%B0%EB%AA%A8%EB%8B%AC-CLIP",
+   "day": "75",
+   "title": "ViT 번호판 분류와 멀티모달 CLIP"
+  },
+  {
+   "date": "2026-10-11",
+   "url": "https://velog.io/@j_keun/Transformer-%EA%B8%B0%EB%B0%98-%EB%AA%A8%EB%8D%B8-%EC%A1%B0%EC%82%AC-KLUE-RoBERTa-base",
+   "title": "Transformer 기반 모델 조사: KLUE-RoBERTa-base",
+   "extra": true
+  },
+  {
+   "date": "2026-10-11",
+   "url": "https://velog.io/@j_keun/KLUE-RoBERTa-%EA%B8%B0%EB%B0%98-%ED%95%9C%EA%B5%AD%EC%96%B4-%EB%AC%B8%EC%84%9C-%EC%A7%88%EC%9D%98%EC%9D%91%EB%8B%B5-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-89j76pdd",
+   "title": "KLUE-RoBERTa 기반 한국어 문서 질의응답 프로젝트",
+   "extra": true
+  },
+  {
+   "date": "2026-11-19",
+   "url": "https://velog.io/@j_keun/%ED%95%9C%EA%B5%AD%EC%96%B4-%EC%95%85%EC%84%B1-%EB%8C%93%EA%B8%80-%EB%B6%84%EB%A5%98-TF-IDF%EC%99%80-KLUE-BERT",
+   "title": "한국어 악성 댓글 분류: TF-IDF와 KLUE-BERT",
+   "extra": true
+  },
+  {
+   "date": "2026-11-19",
+   "url": "https://velog.io/@j_keun/%EA%B0%80%EC%A3%BD-%ED%91%9C%EB%A9%B4-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%83%9D%EC%84%B1-MLP-GAN%EA%B3%BC-DCGAN-%EB%B9%84%EA%B5%90",
+   "title": "가죽 표면 이미지 생성: MLP GAN과 DCGAN 비교",
+   "extra": true
+  }
+ ],
+ "rl": [
+  {
+   "date": "2026-10-12",
+   "url": "https://velog.io/@j_keun/76%EC%9D%BC%EC%B0%A8-CLIP-Grounding-DINO%EC%99%80-BLIP-%EB%A9%80%ED%8B%B0%EB%AA%A8%EB%8B%AC-%EC%8B%A4%EC%8A%B5",
+   "day": "76",
+   "title": "CLIP, Grounding DINO와 BLIP 멀티모달 실습"
+  },
+  {
+   "date": "2026-10-14",
+   "url": "https://velog.io/@j_keun/77%EC%9D%BC%EC%B0%A8-%EA%B0%95%ED%99%94%ED%95%99%EC%8A%B5-%EA%B8%B0%EC%B4%88%EC%99%80-%EB%8B%A4%EC%A4%91-%EC%8A%AC%EB%A1%AF%EB%A8%B8%EC%8B%A0",
+   "day": "77",
+   "title": "강화학습 기초와 다중 슬롯머신"
+  },
+  {
+   "date": "2026-10-15",
+   "url": "https://velog.io/@j_keun/78%EC%9D%BC%EC%B0%A8-%EB%8B%A4%EC%A4%91-%EC%8A%AC%EB%A1%AF%EB%A8%B8%EC%8B%A0-%EC%A0%84%EB%9E%B5-%EB%B9%84%EA%B5%90%EC%99%80-%EC%8B%A4%ED%97%98-%ED%95%B4%EC%84%9D",
+   "day": "78",
+   "title": "다중 슬롯머신 전략 비교와 실험 해석"
+  },
+  {
+   "date": "2026-10-16",
+   "url": "https://velog.io/@j_keun/79%EC%9D%BC%EC%B0%A8-%EB%AA%AC%ED%85%8C%EC%B9%B4%EB%A5%BC%EB%A1%9C-%EB%B0%A9%EB%B2%95%EA%B3%BC-%EA%B2%A9%EC%9E%90-%ED%99%98%EA%B2%BD%EC%9D%98-%EC%A0%95%EC%B1%85-%EB%B0%98%EB%B3%B5",
+   "day": "79",
+   "title": "몬테카를로 방법과 격자 환경의 정책 반복"
+  },
+  {
+   "date": "2026-10-19",
+   "url": "https://velog.io/@j_keun/80%EC%9D%BC%EC%B0%A8-%EB%AA%A8%EB%8D%B8-%ED%94%84%EB%A6%AC-%EA%B0%95%ED%99%94%ED%95%99%EC%8A%B5%EA%B3%BC-TD-Learning-Q-Learning",
+   "day": "80",
+   "title": "모델 프리 강화학습과 TD Learning, Q-Learning"
+  },
+  {
+   "date": "2026-10-21",
+   "url": "https://velog.io/@j_keun/81%EC%9D%BC%EC%B0%A8-SARSA%EC%99%80-DQN%EC%9C%BC%EB%A1%9C-%EB%B0%B0%EC%9A%B0%EB%8A%94-%EB%94%A5%EA%B0%95%ED%99%94%ED%95%99%EC%8A%B5",
+   "day": "81",
+   "title": "SARSA와 DQN으로 배우는 딥강화학습"
+  },
+  {
+   "date": "2026-10-21",
+   "url": "https://velog.io/@j_keun/82%EC%9D%BC%EC%B0%A8-Policy-Gradient%EC%99%80-REINFORCE-Actor-Critic",
+   "day": "82",
+   "title": "Policy Gradient와 REINFORCE, Actor-Critic"
+  },
+  {
+   "date": "2026-10-24",
+   "url": "https://velog.io/@j_keun/83%EC%9D%BC%EC%B0%A8-Actor-Critic%EC%9D%98-%EC%86%90%EC%8B%A4%ED%95%A8%EC%88%98%EC%99%80-CartPole-%ED%95%99%EC%8A%B5",
+   "day": "83",
+   "title": "Actor-Critic의 손실함수와 CartPole 학습"
+  },
+  {
+   "date": "2026-10-24",
+   "url": "https://velog.io/@j_keun/84%EC%9D%BC%EC%B0%A8-LunarLander-%EC%9A%B0%EC%A3%BC%EC%84%A0-%EC%B0%A9%EB%A5%99%EA%B3%BC-Actor-CriticREINFORCE-%EB%B9%84%EA%B5%90",
+   "day": "84",
+   "title": "LunarLander 우주선 착륙과 Actor-Critic·REINFORCE 비교"
+  },
+  {
+   "date": "2026-10-26",
+   "url": "https://velog.io/@j_keun/85%EC%9D%BC%EC%B0%A8-A2C%EC%99%80-n-step-Return%EC%9C%BC%EB%A1%9C-%EB%B0%B0%EC%9A%B0%EB%8A%94-%EB%8F%99%EA%B8%B0%EC%8B%9D-Actor-Critic",
+   "day": "85",
+   "title": "A2C와 n-step Return으로 배우는 동기식 Actor-Critic"
+  },
+  {
+   "date": "2026-10-28",
+   "url": "https://velog.io/@j_keun/86%EC%9D%BC%EC%B0%A8-%EC%A7%81%EC%A0%91-%EB%A7%8C%EB%93%A0-%EB%AF%B8%EB%A1%9C-%ED%99%98%EA%B2%BD%EA%B3%BC-Q-Learning-%EC%A0%95%EC%B1%85-%EC%8B%9C%EA%B0%81%ED%99%94",
+   "day": "86",
+   "title": "직접 만든 미로 환경과 Q-Learning 정책 시각화"
+  },
+  {
+   "date": "2026-10-28",
+   "url": "https://velog.io/@j_keun/87%EC%9D%BC%EC%B0%A8-A3C-%EB%B9%84%EB%8F%99%EA%B8%B0-%ED%95%99%EC%8A%B5%EA%B3%BC-PPO-Clipping",
+   "day": "87",
+   "title": "A3C 비동기 학습과 PPO Clipping"
+  },
+  {
+   "date": "2026-10-29",
+   "url": "https://velog.io/@j_keun/88%EC%9D%BC%EC%B0%A8-GAE%EC%99%80-PPO-%ED%95%99%EC%8A%B5-%EA%B5%AC%ED%98%84-%EC%97%B0%EC%86%8D-%EC%A0%9C%EC%96%B4-%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98",
+   "day": "88",
+   "title": "GAE와 PPO 학습 구현, 연속 제어 알고리즘"
+  },
+  {
+   "date": "2026-12-10",
+   "url": "https://velog.io/@j_keun/Policy-Gradient-%EB%85%BC%EB%AC%B8-%EB%A6%AC%EB%B7%B0",
+   "title": "Policy Gradient 논문 리뷰",
+   "extra": true
+  }
+ ],
+ "agent": [
+  {
+   "date": "2026-10-30",
+   "url": "https://velog.io/@j_keun/89%EC%9D%BC%EC%B0%A8-AI-Agent%EC%99%80-LangGraph%EA%B8%B0%EC%B4%88",
+   "day": "89",
+   "title": "AI Agent와 LangGraph기초"
+  },
+  {
+   "date": "2026-11-03",
+   "url": "https://velog.io/@j_keun/90%EC%9D%BC%EC%B0%A8-Tavily-%EA%B2%80%EC%83%89-Agent%EC%99%80-Reflection-PDF-Retriever",
+   "day": "90",
+   "title": "Tavily 검색 Agent와 Reflection, PDF Retriever"
+  },
+  {
+   "date": "2026-11-05",
+   "url": "https://velog.io/@j_keun/92%EC%9D%BC%EC%B0%A8-PDF-%EA%B8%B0%EB%B0%98-RAG-%EC%B1%97%EB%B4%87%EA%B3%BC-SQLite-SQLDatabase",
+   "day": "92",
+   "title": "PDF 기반 RAG 챗봇과 SQLite, SQLDatabase"
+  },
+  {
+   "date": "2026-11-11",
+   "url": "https://velog.io/@j_keun/93%EC%9D%BC%EC%B0%A8-Text-to-SQL%EA%B3%BC-LangGraph-FastAPIGradio-%EC%97%B0%EB%8F%99",
+   "day": "93",
+   "title": "Text-to-SQL과 LangGraph, FastAPI·Gradio 연동"
+  },
+  {
+   "date": "2026-11-14",
+   "url": "https://velog.io/@j_keun/94%EC%9D%BC%EC%B0%A8-LangGraph-%ED%9A%8C%EC%9D%98-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8%EA%B3%BC-SQLite-%EC%A0%80%EC%9E%A5",
+   "day": "94",
+   "title": "LangGraph 회의 파이프라인과 SQLite 저장"
+  },
+  {
+   "date": "2026-11-14",
+   "url": "https://velog.io/@j_keun/95%EC%9D%BC%EC%B0%A8-%ED%9A%8C%EC%9D%98-%EC%A1%B0%ED%9A%8C-API%EC%99%80-Qwen3-ASR-%EC%9D%8C%EC%84%B1-%EC%9D%B8%EC%8B%9D",
+   "day": "95",
+   "title": "회의 조회 API와 Qwen3-ASR 음성 인식"
+  },
+  {
+   "date": "2026-11-16",
+   "url": "https://velog.io/@j_keun/96%EC%9D%BC%EC%B0%A8-%EC%9D%8C%EC%84%B1-%ED%9A%8C%EC%9D%98-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%A0%84%EC%B2%98%EB%A6%AC-ASR-SQLite-%EC%A0%80%EC%9E%A5",
+   "day": "96",
+   "title": "음성 회의 파이프라인: 전처리, ASR, SQLite 저장"
+  },
+  {
+   "date": "2026-11-18",
+   "url": "https://velog.io/@j_keun/97%EC%9D%BC%EC%B0%A8-LangGraph-%EB%A9%80%ED%8B%B0-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EC%99%80-%ED%95%B8%EB%93%9C%EC%98%A4%ED%94%84",
+   "day": "97",
+   "title": "LangGraph 멀티 에이전트와 핸드오프"
+  },
+  {
+   "date": "2026-11-25",
+   "url": "https://velog.io/@j_keun/98%EC%9D%BC%EC%B0%A8-pyannote-%ED%99%94%EC%9E%90-%EB%B6%84%EB%A6%AC%EC%99%80-%EC%B0%B8%EA%B0%80%EC%9E%90%EB%B3%84-%EC%9D%8C%EC%84%B1-%ED%9A%8C%EC%9D%98%EB%A1%9D",
+   "day": "98",
+   "title": "pyannote 화자 분리와 참가자별 음성 회의록"
+  },
+  {
+   "date": "2026-11-25",
+   "url": "https://velog.io/@j_keun/99%EC%9D%BC%EC%B0%A8-%EC%9D%8C%EC%84%B1-%EC%8A%A4%ED%8A%B8%EB%A6%BC%EA%B3%BC-%ED%81%90%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-%ED%9A%8C%EC%9D%98-Supervisor",
+   "day": "99",
+   "title": "음성 스트림과 큐를 이용한 회의 Supervisor"
+  },
+  {
+   "date": "2026-11-26",
+   "url": "https://velog.io/@j_keun/100%EC%9D%BC%EC%B0%A8-%ED%99%94%EC%9E%90-%EC%8B%9D%EB%B3%84%EC%9D%8C%EC%84%B1-%EC%9D%B8%EC%8B%9D-%EB%85%B8%EB%93%9C%EC%99%80-%EC%97%B0%EC%86%8D-%ED%9A%8C%EC%9D%98%EB%A1%9D-%EC%8B%A4%ED%96%89",
+   "day": "100",
+   "title": "화자 식별·음성 인식 노드와 연속 회의록 실행"
+  },
+  {
+   "date": "2026-12-02",
+   "url": "https://velog.io/@j_keun/101%EC%9D%BC%EC%B0%A8-Knowledge-Graph%EC%99%80-RDFLPG-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8D%B8",
+   "day": "101",
+   "title": "Knowledge Graph와 RDF·LPG 데이터 모델"
+  },
+  {
+   "date": "2026-12-07",
+   "url": "https://velog.io/@j_keun/%EA%B3%BC%EC%A0%9C-%EC%8B%A4%EC%8B%9C%EA%B0%84-%ED%9A%8C%EC%9D%98%EB%A1%9D",
+   "title": "실시간 회의록",
+   "extra": true
+  },
+  {
+   "date": "2026-12-09",
+   "url": "https://velog.io/@j_keun/102%EC%9D%BC%EC%B0%A8-Neo4j-%EC%97%B0%EA%B2%B0%EA%B3%BC-Cypher%EB%A1%9C-%EA%B7%B8%EB%9E%98%ED%94%84-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%8B%A4%EB%A3%A8%EA%B8%B0",
+   "day": "102",
+   "title": "Neo4j 연결과 Cypher로 그래프 데이터 다루기"
+  },
+  {
+   "date": "2026-12-10",
+   "url": "https://velog.io/@j_keun/103%EC%9D%BC%EC%B0%A8-%EC%97%AD%EB%9F%89-%EC%A7%88%EB%AC%B8%EC%9C%BC%EB%A1%9C-%EC%84%A4%EA%B3%84%ED%95%98%EB%8A%94-%EC%A7%80%EC%8B%9D-%EA%B7%B8%EB%9E%98%ED%94%84%EC%99%80-%EA%B8%B0%EC%88%A0-%EB%A7%A4%EC%B9%AD",
+   "day": "103",
+   "title": "역량 질문으로 설계하는 지식 그래프와 기술 매칭"
+  },
+  {
+   "date": "2026-12-18",
+   "url": "https://velog.io/@j_keun/104%EC%9D%BC%EC%B0%A8-%EC%98%A8%ED%86%A8%EB%A1%9C%EC%A7%80%EC%99%80-SPARQL-RDFS-%EC%B6%94%EB%A1%A0",
+   "day": "104",
+   "title": "온톨로지와 SPARQL, RDFS 추론"
+  }
+ ]
+}

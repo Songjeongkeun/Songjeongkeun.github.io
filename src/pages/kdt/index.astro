@@ -1,0 +1,43 @@
+---
+import WithTabs from "../../layouts/WithTabs.astro"
+import { course, subjects } from "../../data/kdt.js"
+import posts from "../../data/kdt-posts.json"
+---
+<WithTabs title="KDT 수업 | 송정근" description="송정근이 KDT 과정에서 배운 내용과 실습 코드, 과제, 수업 글을 과목별로 정리했습니다." at="kdt" current="/kdt/">
+  <section class="head field">
+    <h1>KDT 수업</h1>
+    <p>{course.name} 과정({course.since}부터)에서 배운 내용입니다. 과목마다 실습 코드와 과제, 수업을 정리한 글을 모았습니다.</p>
+    <div class="links">
+      <a class="btn main" href={course.repo}>수업 코드 저장소</a>
+      <a class="btn" href={course.homework}>과제 저장소</a>
+      <a class="btn" href={course.series}>수업 글 전체</a>
+    </div>
+  </section>
+  <section class="band list">
+    {subjects.map((s) => (
+      <article>
+        <div>
+          <h2><a href={`/kdt/${s.id}/`}>{s.name}</a></h2>
+          <p>{s.summary}</p>
+        </div>
+        <p class="links">
+          <a class="btn fill" href={`/kdt/${s.id}/`}>수업 글 {posts[s.id].length}개</a>
+          {s.code.map(([t, href]) => <a class="btn" href={href}>{t}</a>)}
+        </p>
+      </article>
+    ))}
+  </section>
+</WithTabs>
+<style>
+  .head { padding-inline: var(--pad); padding-block: clamp(40px, 5vw, 72px); }
+  .head p { margin: 14px 0 28px; font-size: 18px; color: var(--field-soft); max-width: 38em; }
+  .list { padding-top: 12px; }
+  article { padding-block: 40px; border-bottom: 1px solid var(--line); }
+  article:last-child { border: 0; padding-bottom: 0; }
+  h2 { font-size: clamp(26px, 2.8cqi, 34px); }
+  h2 a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+  h2 a:hover { text-decoration: underline; }
+  h2 + p { margin: 4px 0 20px; font-size: 18px; line-height: 1.6; max-width: 38em; }
+  .btn { min-height: 44px; padding-inline: 16px; }
+  .list .btn:not(.fill) { border-color: var(--soft); }
+</style>

@@ -1,0 +1,47 @@
+---
+import { Image } from "astro:assets"
+import Project from "../../layouts/Project.astro"
+import Sheet from "../../components/Sheet.astro"
+import result from "../../assets/routa-result.png"
+import transit from "../../assets/routa-transit.png"
+import edit from "../../assets/routa-edit.png"
+import detail from "../../data/detail/routa.js"
+---
+<Project id="routa" detail={detail}>
+  <Fragment slot="stage">
+    <figure class="shot-main">
+      <Image src={result} alt="추천 결과 화면. 왼쪽 지도에 이동 경로가, 오른쪽에 장소별 시간표가 있다." widths={[640, 1200, 1800, 2360]} sizes="(max-width: 1220px) 94vw, 1180px" loading="eager" />
+      <figcaption class="cap">추천 결과. 기준이 다른 코스 세 가지를 지도와 시간표로 비교합니다. 지도의 선은 실제 버스·지하철·도보 경로입니다.</figcaption>
+    </figure>
+    <div class="shots" style="--cols: 38fr 68fr">
+      <figure>
+        <Image src={transit} alt="구간별 이동 상세 화면" widths={[480, 984]} sizes="(max-width: 760px) 92vw, 400px" />
+        <figcaption class="cap">이동 상세. 구간마다 타는 노선과 시간, 환승, 요금을 보여 줍니다.</figcaption>
+      </figure>
+      <figure>
+        <Image src={edit} alt="일정 편집 화면" widths={[640, 1480]} sizes="(max-width: 760px) 92vw, 740px" />
+        <figcaption class="cap">일정 편집. 장소를 지우고 체류 시간을 늘린 상태입니다. 다시 계산하기 전에는 이전 경로 선을 지도에서 숨깁니다.</figcaption>
+      </figure>
+    </div>
+  </Fragment>
+
+  <section class="band">
+    <h2>프로젝트 이후 리팩토링</h2>
+    <p class="text">팀 프로젝트가 끝난 뒤, 추천 결과는 그대로 두고 코드 구조를 정리했습니다. 먼저 지금 동작을 기준값으로 기록하고, 그 기준값과 비교하면서 코드를 나눴습니다.</p>
+    <div class="gap"><Sheet head={["항목", "전", "후"]} rows={detail.refactor} strong /></div>
+    <details>
+      <summary>바뀌지 않았음을 확인한 방법</summary>
+      <p><b>추천 결과</b> 리팩토링 전에 실제 추천을 실행해 DB 조회 결과와 길찾기 응답을 기록했습니다. 테스트는 이 기록으로 추천을 다시 계산해, 코스의 장소 순서와 시각·구간 경로까지 똑같은지 비교합니다.</p>
+      <p><b>화면</b> 바꾸기 전과 후의 화면을 함께 띄워 같은 순서로 16단계를 눌러 보고, 단계마다 화면 HTML을 비교했습니다. 빌드한 CSS도 바이트 단위로 같습니다.</p>
+    </details>
+    <h3>정리하면서 찾은 버그</h3>
+    <p class="text">이메일 로그인이 항상 서버 오류로 끝났습니다. DB 테이블 이름을 대문자로 바꿀 때 리프레시 토큰 쿼리 3곳이 빠져, 없는 테이블에 쓰고 있었습니다. 쿼리를 실제 테이블 이름에 맞추고, 다른 쿼리에 같은 문제가 없는지 확인했습니다.</p>
+  </section>
+</Project>
+<style>
+  details { margin: 28px 0 48px; background: var(--tint); border-radius: 12px; padding: 4px 22px; }
+  summary { min-height: 52px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
+  summary::before { content: "+"; width: 1.4em; font-size: 20px; color: var(--accent-ink); }
+  details[open] summary::before { content: "–"; }
+  details p { padding-bottom: 16px; max-width: 46em; }
+</style>

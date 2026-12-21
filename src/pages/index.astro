@@ -1,0 +1,98 @@
+---
+import { Image } from "astro:assets"
+import WithTabs from "../layouts/WithTabs.astro"
+import Proof from "../components/Proof.astro"
+import routa from "../assets/routa-result.png"
+import { contact, projects, skills } from "../data/site.js"
+
+---
+<WithTabs at="home" title="송정근 | AI 개발자" description="모델을 이해하고 서비스로 구현하는 AI 개발자 송정근의 포트폴리오입니다.">
+  <section class="hero field">
+    <div class="intro">
+      <h1>모델을 이해하고, 서비스로 구현하는 AI&nbsp;개발자</h1>
+      <p>컴퓨터 비전·머신러닝과 AI 에이전트를 학습하고, Python·FastAPI·React로 서비스에 연결합니다.</p>
+      <div class="links">
+        <a class="btn main" href="#projects">프로젝트 보기</a>
+        <a class="btn" href={`mailto:${contact.email}`}>메일 보내기</a>
+      </div>
+    </div>
+    <a class="shot" href="/projects/routa/">
+      <Image src={routa} alt="ROUTA 추천 결과 화면. 서울 지도 위의 이동 경로와 시간표가 함께 보인다." widths={[640, 1000, 1500]} sizes="(max-width: 900px) 92vw, 640px" loading="eager" />
+    </a>
+  </section>
+
+  <section class="band" id="projects">
+    <h2>대표 프로젝트</h2>
+    {projects.map((p) => (
+      <article>
+        <div class="lead">
+          <h3><a href={p.page}>{p.name}</a></h3>
+          <p>{p.summary}</p>
+        </div>
+        <div class="fig"><Proof id={p.id} /></div>
+        <div class="meta">
+          <dl>
+            <div><dt>맡은 일</dt><dd><b>{p.role}</b></dd></div>
+            <div><dt>기간·인원</dt><dd>{p.period}, {p.team}</dd></div>
+            <div><dt>기술</dt><dd>{p.tech}</dd></div>
+          </dl>
+          <p class="links">
+            <a class="btn fill" href={p.page}>자세히 보기</a>
+            <a class="btn" href={p.repo}>GitHub</a>
+          </p>
+        </div>
+      </article>
+    ))}
+    <p class="all"><a class="btn" href="/projects/">다른 프로젝트까지 모두 보기</a></p>
+  </section>
+
+  <section class="band tint" id="skills">
+    <h2>사용 기술</h2>
+    <dl class="skills">{skills.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+  </section>
+
+  <section class="band" id="about">
+    <h2>이력</h2>
+    <dl class="skills">
+      <div><dt>2017.03 – 2024.02</dt><dd>한양대학교 컴퓨터소프트웨어학부 졸업</dd></div>
+      <div><dt>2018.01 – 2018.12</dt><dd>컴퓨터소프트웨어학부 학생회장</dd></div>
+    </dl>
+  </section>
+</WithTabs>
+
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(32px, 5cqi, 72px); padding-inline: var(--pad); padding-top: clamp(32px, 5cqi, 72px); align-items: center; overflow: hidden; }
+  .intro h1 { text-wrap: wrap; font-size: clamp(38px, 4.9cqi, 60px); }
+  .intro { padding-bottom: clamp(40px, 5cqi, 72px); }
+  .intro p { margin: 24px 0 32px; font-size: 18px; color: var(--field-soft); max-width: 30em; }
+  .shot { display: block; align-self: end; height: clamp(300px, 40cqi, 510px); overflow: hidden; border-radius: 14px 14px 0 0; box-shadow: 0 0 0 8px var(--frame); }
+  .shot img { width: 100%; }
+
+  article { display: grid; grid-template: "lead fig" auto "meta fig" 1fr / minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px clamp(28px, 5cqi, 72px); padding-block: clamp(48px, 6cqi, 80px); border-bottom: 1px solid var(--line); }
+  article:last-of-type { border: 0; }
+  .lead { grid-area: lead; }
+  .fig { grid-area: fig; align-self: center; }
+  .meta { grid-area: meta; }
+  .all { margin-top: 8px; }
+  h3 { font-size: clamp(26px, 3.1cqi, 37px); line-height: 1.2; font-weight: 800; letter-spacing: -.03em; margin-bottom: 14px; }
+  h3 a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+  h3 a:hover { text-decoration: underline; }
+  .lead p { font-size: clamp(18px, 1.7cqi, 20px); line-height: 1.6; }
+  dl div { display: grid; grid-template-columns: 5.5em 1fr; gap: 12px; }
+  .meta dl { margin-bottom: 24px; display: grid; gap: 8px; }
+  dt { color: var(--muted); }
+
+  .skills { margin-top: 28px; display: grid; gap: 18px; }
+  .skills div { grid-template-columns: 11em 1fr; gap: 24px; }
+  .skills dt { color: var(--ink); font-weight: 700; }
+
+  @container (max-width: 900px) {
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    article { grid-template: "lead" "fig" "meta" / minmax(0, 1fr); }
+    .intro { padding-bottom: 0; }
+    .shot { height: clamp(220px, 46cqi, 400px); }
+  }
+  @container (max-width: 640px) {
+    .skills div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  }
+</style>

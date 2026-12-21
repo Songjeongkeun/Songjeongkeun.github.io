@@ -1,0 +1,29 @@
+---
+// head: 열 이름, rows: 행마다 [이름, 값...], strong: 마지막 열을 굵게
+const { head, rows, note, strong = false } = Astro.props
+---
+<div class="sheet">
+  <table class:list={{ strong }}>
+    <thead><tr>{head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+    <tbody>{rows.map(([name, ...cells]) => (
+      <tr><th scope="row">{name}</th>{cells.map((c, i) => <td data-l={head[i + 1]}>{c}</td>)}</tr>
+    ))}</tbody>
+  </table>
+  {note && <p class="small">{note}</p>}
+</div>
+<style>
+  table { width: 100%; border-collapse: collapse; font-size: 16px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 13px 18px 13px 0; border-bottom: 1px solid var(--line-2); vertical-align: top; font-weight: 400; }
+  thead th { color: var(--muted); font-size: 15px; border-bottom: 2px solid var(--main); }
+  tbody th { min-width: 8em; font-weight: 700; }
+  .strong td:last-child { font-weight: 700; }
+  .small { margin-top: 14px; }
+  @container (max-width: 640px) {
+    thead { display: none; }
+    tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--line-2); }
+    tr:first-child { border-top: 2px solid var(--main); }
+    th, td { display: block; border: 0; padding: 2px 0; }
+    td { display: grid; grid-template-columns: 7.5em 1fr; gap: 10px; }
+    td::before { content: attr(data-l); color: var(--muted); font-weight: 400; }
+  }
+</style>

@@ -1,0 +1,73 @@
+---
+import WithTabs from "../../layouts/WithTabs.astro"
+import { Image } from "astro:assets"
+import Proof from "../../components/Proof.astro"
+import orbit from "../../assets/orbit-deploy.png"
+import malware from "../../assets/malware-home.png"
+import routa from "../../assets/routa-result.png"
+import { projects, others } from "../../data/site.js"
+
+const load = import.meta.glob("../../data/detail/*.js", { eager: true })
+const issues = (id) => load[`../../data/detail/${id}.js`].default.issues
+const shots = { orbit: [orbit, "Orbit 배포 승인 화면"], malware: [malware, "PE 파일 정적 분석 첫 화면"], routa: [routa, "ROUTA 추천 결과 화면"] }
+---
+<WithTabs title="프로젝트 | 송정근" description="송정근이 만든 프로젝트 목록입니다. 맡은 일과 해결한 문제를 프로젝트마다 정리했습니다." at="projects" current="/projects/">
+  <section class="head field">
+    <h1>프로젝트</h1>
+    <p>대표 프로젝트 5개는 맡은 일과 문제를 해결한 과정까지 자세히 정리했습니다.</p>
+  </section>
+
+  <section class="band list">
+    {projects.map((p) => (
+      <article>
+        <div class="lead">
+          <h2><a href={p.page}>{p.name}</a></h2>
+          <p>{p.summary}</p>
+          <p class="small">{p.period}, {p.team}<br />{p.tech}</p>
+        </div>
+        <div class="fig">
+          {shots[p.id]
+            ? <a class="shot" href={p.page}><Image src={shots[p.id][0]} alt={shots[p.id][1]} widths={[480, 900, 1300]} sizes="(max-width: 900px) 70vw, 600px" /></a>
+            : <Proof id={p.id} />}
+        </div>
+        <div class="solved">
+          <h3>해결한 문제</h3>
+          <ul>{issues(p.id).map((x, i) => <li><a href={`${p.page}#issue-${i + 1}`}>{x.title}</a></li>)}</ul>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="band tint">
+    <h2>다른 프로젝트</h2>
+    <ul class="rows">{others.map(([n, d, t, href]) => (
+      <li><a href={href}><b>{n}</b><span>{d}</span><span class="small">{t}</span></a></li>
+    ))}</ul>
+  </section>
+</WithTabs>
+<style>
+  .head { padding-inline: var(--pad); padding-block: clamp(40px, 5vw, 72px); }
+  .head p { margin-top: 14px; font-size: 18px; color: var(--field-soft); }
+  .list { padding-top: 12px; }
+  article { display: grid; grid-template: "lead fig" auto "solved solved" auto / minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px clamp(28px, 5cqi, 72px); align-items: center; padding-block: clamp(48px, 6cqi, 76px); border-bottom: 1px solid var(--line); }
+  article:last-child { border: 0; padding-bottom: 0; }
+  .lead { grid-area: lead; }
+  .fig { grid-area: fig; }
+  .solved { grid-area: solved; }
+  article h2 { font-size: clamp(30px, 3.4cqi, 40px); }
+  article h2 a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+  article h2 a:hover { text-decoration: underline; }
+  article h2 + p { margin: 8px 0 16px; font-size: clamp(18px, 1.7cqi, 20px); line-height: 1.6; }
+  .shot { display: block; height: clamp(220px, 34cqi, 360px); overflow: hidden; border: 1px solid var(--line-2); border-radius: 14px; }
+  .shot img { width: 100%; }
+  article h3 { font-size: 20px; margin-bottom: 8px; }
+  .solved ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 5cqi, 72px); }
+  .solved a { display: flex; align-items: center; min-height: 48px; border-top: 1px solid var(--line); text-decoration: none; font-weight: 600; }
+  .solved a:hover { text-decoration: underline; }
+  .rows { margin-top: 28px; border-top: 1px solid var(--line-2); }
+  .rows a { display: grid; grid-template-columns: 11em 1fr auto; gap: 4px 24px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line-2); text-decoration: none; }
+  .rows a:hover b { text-decoration: underline; }
+  @container (max-width: 900px) { article { grid-template: "lead" "fig" "solved" / minmax(0, 1fr); } }
+  @container (max-width: 640px) { .solved ul { grid-template-columns: minmax(0, 1fr); } }
+  @container (max-width: 640px) { .rows a { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+</style>

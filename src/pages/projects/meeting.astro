@@ -1,0 +1,25 @@
+---
+import Project from "../../layouts/Project.astro"
+import Sheet from "../../components/Sheet.astro"
+import SpeechTimeline from "../../components/SpeechTimeline.astro"
+import detail from "../../data/detail/meeting.js"
+---
+<Project id="meeting" detail={detail}>
+  <SpeechTimeline slot="stage" />
+  <section class="band">
+    <h2>인식 품질을 위해 더한 처리</h2>
+    <div class="gap">
+      <Sheet
+        head={["상황", "처리"]}
+        rows={[
+          ["앞뒤 문맥이 끊길 때", "바로 앞 발화의 글자를 Whisper에 함께 넘깁니다."],
+          ["없는 말을 지어낼 때", "신뢰도가 낮은 결과, 자주 나오는 환각 문구, 반복되는 글자를 걸러냅니다."],
+          ["긴 말을 잘라야 할 때", "0.2초만 겹치고, 겹친 단어는 시각을 비교해 한 번만 남깁니다."],
+          ["등록한 목소리가 짧을 때", "실제 말한 시간이 3초보다 짧으면 등록하지 않고 다시 녹음하게 합니다."],
+          ["등록하지 않은 사람이 말할 때", "'미등록1', '미등록2'로 구분해 회의가 끝날 때까지 이어서 표시합니다."],
+          ["마이크가 16kHz를 지원하지 않을 때", "기본 설정으로 녹음한 뒤 16kHz로 바꿉니다."],
+        ]}
+      />
+    </div>
+  </section>
+</Project>

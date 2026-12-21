@@ -1,0 +1,23 @@
+---
+// 왼쪽에 탭이 있는 페이지의 틀. 휴대폰 폭(600px 미만)에서만 탭이 본문 위 한 줄로 바뀐다.
+import Base from "./Base.astro"
+import Tabs from "../components/Tabs.astro"
+const { title, description, at, current } = Astro.props
+---
+<Base title={title} description={description} at={at}>
+  <div class="cols">
+    <Tabs at={at} current={current} />
+    <div class="content"><slot /></div>
+  </div>
+</Base>
+<style>
+  .content { container-type: inline-size; }
+  @media (min-width: 600px) {
+    .cols { --menu: clamp(180px, 23vw, 250px); display: grid; grid-template-columns: var(--menu) minmax(0, 1fr); }
+    .content { --pad: max(clamp(24px, 4vw, 64px), calc((100vw - var(--menu) - 1120px) / 2)); }
+  }
+</style>
+<style is:global>
+  @media (min-width: 600px) { body.side { --pad: 20px; } }
+  @media (min-width: 1100px) { body.side { --pad: 30px; } }
+</style>

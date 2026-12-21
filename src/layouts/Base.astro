@@ -1,0 +1,42 @@
+---
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css"
+import "../styles/global.css"
+import { contact } from "../data/site.js"
+const { title, description, at } = Astro.props
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#14224a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class:list={{ side: at }}>
+    <header class="top">
+      <a class="me" href="/">송정근</a>
+      <a href="/projects/" aria-current={at === "projects" ? "true" : undefined}>프로젝트</a>
+      <a href="/kdt/" aria-current={at === "kdt" ? "true" : undefined}>KDT 수업</a>
+      <a href="/#skills">기술</a>
+      <a href="/#about">이력</a>
+      <a href={contact.github}>GitHub</a>
+    </header>
+    <main><slot /></main>
+    <footer class="band field" id="contact">
+      <div>
+        <h2>함께 이야기 나누고 싶습니다</h2>
+        <p class="small">메일 주시면 확인하고 답장드리겠습니다.</p>
+      </div>
+      <div class="links">
+        <a class="btn main" href={`mailto:${contact.email}`}>{contact.email}</a>
+        <a class="btn" href={contact.github}>GitHub</a>
+        <a class="btn" href={contact.velog}>기술 블로그</a>
+      </div>
+    </footer>
+  </body>
+</html>

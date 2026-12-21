@@ -1,0 +1,85 @@
+---
+// 프로젝트마다 핵심 결과 하나를 보여주는 그림. 메인과 프로젝트 목록에서 함께 쓴다.
+import { Image } from "astro:assets"
+import routa from "../assets/routa-result.png"
+const { id } = Astro.props
+const flow = ["기획", "*", "화면 설계", "*", "개발", "*", "테스트", "QA", "*", "배포"]
+const maps = [[1, 99], [2, 0], [3, 99], [4, 0], [5, 99]]
+const errors = [["5초씩 자르기", 12.0], ["5초씩, 1초 겹치기", 29.2], ["말이 끝날 때 나누기", 0]]
+---
+{id === "orbit" && (
+  <figure class="pic">
+    <figcaption>에이전트가 일하고, 사람이 <i class="gate"></i>에서 승인합니다</figcaption>
+    <ol class="flow">{flow.map((s) => s === "*" ? <li class="gate" aria-label="사람 승인"></li> : <li>{s}</li>)}</ol>
+    <p>반려하면 의견과 QA 결함을 들고 개발로 돌아가, 고칠 부분만 수정합니다.</p>
+  </figure>
+)}
+{id === "pingu" && (
+  <figure class="pic">
+    <figcaption>같은 조건에서 PPO는 세 맵을 풀고, A2C는 모두 실패했습니다</figcaption>
+    <div class="bars">{maps.map(([n, v]) => (
+      <div><span>{n}번 맵</span><span class="track"><i style={`width:${v}%`}></i></span><b>{v}판</b></div>
+    ))}</div>
+    <p>PPO가 100판 중 성공한 횟수. A2C는 다섯 맵 모두 0판입니다.</p>
+  </figure>
+)}
+{id === "malware" && (
+  <figure class="pic">
+    <figcaption>모델이 확신하지 못하면 그대로 보여줍니다</figcaption>
+    <div class="scale"><span>정상</span><span class="mid">의심</span><span class="bad">악성</span></div>
+    <div class="ticks"><span>0</span><span style="left:10%">0.10</span><span style="left:90%">0.90</span><span style="left:100%">1</span></div>
+    <p>1차 모델의 점수 구간입니다. 0.10 이상이면 2차 모델이 17개 중 하나로 분류하고, 두 모델의 판단이 다르면 판정 충돌로 표시합니다.</p>
+  </figure>
+)}
+{id === "routa" && (
+  <figure class="pic map">
+    <figcaption>영업시간과 식사 시간을 지키는 방문 순서를 찾습니다</figcaption>
+    <div class="crop"><Image src={routa} alt="ROUTA 지도에 방문 순서와 이동 경로가 그려진 모습" widths={[1000, 1600, 2400]} sizes="(max-width: 900px) 160vw, 1060px" /></div>
+  </figure>
+)}
+{id === "meeting" && (
+  <figure class="pic">
+    <figcaption>말이 끝나는 지점에서 나누니 글자 오류가 사라졌습니다</figcaption>
+    <div class="bars wide">{errors.map(([n, v]) => (
+      <div class:list={{ best: v === 0 }}><span>{n}</span><span class="track"><i style={`width:${v / 30 * 100}%`}></i></span><b>{v.toFixed(1)}%</b></div>
+    ))}</div>
+    <p>글자 오류율. 화자 2명이 말하는 61.7초 합성 음성으로 쟀습니다.</p>
+  </figure>
+)}
+<style>
+  .pic { container-type: inline-size; background: var(--panel); color: var(--panel-ink); border-radius: 16px; padding: clamp(24px, 4cqi, 40px); }
+  figcaption { font-size: clamp(22px, 2.7cqi, 28px); line-height: 1.35; font-weight: 800; letter-spacing: -.025em; margin-bottom: 26px; text-wrap: balance; }
+  .pic p { margin-top: 22px; font-size: 16px; line-height: 1.6; color: var(--panel-soft); }
+
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; }
+  .flow li:not(.gate) { background: var(--step); color: var(--step-ink); font-weight: 800; font-size: 15px; padding: 10px 8px; border-radius: 8px; }
+  .gate { display: inline-block; width: 17px; height: 17px; border-radius: 50%; border: 4px solid var(--accent); vertical-align: -2px; }
+
+  .bars { display: grid; gap: 12px; }
+  .bars div { display: grid; grid-template-columns: 4em 1fr 3.4em; gap: 12px; align-items: center; font-size: 17px; }
+  .bars.wide div { grid-template-columns: 9em 1fr 3.6em; }
+  .bars b { text-align: right; font-size: 19px; font-variant-numeric: tabular-nums; }
+  .track { height: 24px; background: var(--panel-track); border-radius: 4px; overflow: hidden; }
+  .track i { display: block; height: 100%; background: var(--accent); }
+  .wide .track i { background: var(--panel-bar); }
+  .best { font-weight: 700; color: var(--best); }
+
+  .scale { display: grid; grid-template-columns: 10fr 80fr 10fr; border-radius: 8px; overflow: hidden; }
+  .scale span { background: var(--pale); color: var(--ink); padding: 20px 0; text-align: center; font-weight: 800; font-size: 16px; white-space: nowrap; }
+  .scale .mid { background: var(--risk-soft); }
+  .scale .bad { background: var(--risk); color: #fff; }
+  .ticks { position: relative; height: 24px; margin-top: 6px; font-size: 15px; color: var(--panel-soft); }
+  .ticks span { position: absolute; transform: translateX(-50%); }
+  .ticks span:first-child { transform: none; }
+  .ticks span:last-child { transform: translateX(-100%); }
+
+  .map { padding-bottom: 0; overflow: hidden; }
+  .crop { height: clamp(220px, 56cqi, 340px); overflow: hidden; border-radius: 10px 10px 0 0; }
+  .crop img { width: 190%; max-width: none; margin-top: -64%; margin-left: -6%; }
+
+  @container (max-width: 400px) {
+    .bars.wide div { grid-template-columns: 1fr auto; gap: 4px 12px; }
+    .bars.wide .track { grid-column: 1 / -1; grid-row: 2; }
+    .scale span { font-size: 13px; }
+  }
+</style>
