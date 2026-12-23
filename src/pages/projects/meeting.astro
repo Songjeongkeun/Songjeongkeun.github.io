@@ -1,11 +1,19 @@
 ---
+import { Image } from "astro:assets"
 import Project from "../../layouts/Project.astro"
 import Sheet from "../../components/Sheet.astro"
 import SpeechTimeline from "../../components/SpeechTimeline.astro"
+import live from "../../assets/meeting-live.png"
 import detail from "../../data/detail/meeting.js"
 ---
 <Project id="meeting" detail={detail}>
-  <SpeechTimeline slot="stage" />
+  <Fragment slot="stage">
+    <figure class="shot-main">
+      <Image src={live} alt="실시간 회의 화면. 왼쪽에 회의 제목과 음성 파일이 있고, 오른쪽에 김민지와 박준호의 말이 시각과 함께 자막으로 나뉘어 보인다." widths={[640, 1152]} sizes="(max-width: 1220px) 94vw, 1180px" loading="eager" />
+      <figcaption class="cap">실시간 회의 화면. 두 사람의 대화를 합성 음성으로 만들어 넣고, 인식된 자막을 고치지 않고 그대로 찍었습니다.</figcaption>
+    </figure>
+    <div class="gap"><SpeechTimeline /></div>
+  </Fragment>
   <section class="band">
     <h2>인식 품질을 위해 더한 처리</h2>
     <div class="gap">
