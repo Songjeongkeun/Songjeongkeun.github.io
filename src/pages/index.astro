@@ -6,8 +6,9 @@ import { contact, projects, home } from "../data/site.js"
 import { course } from "../data/kdt.js"
 import orbitShot from "../assets/orbit-deploy.png"
 import malwareShot from "../assets/malware-result.jpg"
+import meetingShot from "../assets/meeting-live.png"
 
-const shots = { orbit: orbitShot, malware: malwareShot }
+const shots = { orbit: orbitShot, malware: malwareShot, meeting: meetingShot }
 const by = (id) => projects.find((p) => p.id === id)
 const { strengths, core, used } = home
 const main = { ...home.main, p: by(home.main.id), shot: shots[home.main.id] }
