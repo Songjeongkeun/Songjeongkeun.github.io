@@ -35,7 +35,7 @@ export const projects = [
     name: "너의 악성코드가 보여",
     summary: "Windows 실행 파일을 실행하지 않고 분석해, 악성 의심 여부와 유형을 알려주는 웹 서비스입니다.",
     period: "2026.09",
-    team: "5명",
+    team: "6명",
     role: "프런트엔드·백엔드 개발, 1·2차 모델을 서비스에 연결",
     tech: "React, FastAPI, XGBoost, MalConv2",
     repo: gh("midterm-project"),
