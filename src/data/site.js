@@ -36,7 +36,7 @@ export const projects = [
     summary: "Windows 실행 파일을 실행하지 않고 분석해, 악성 의심 여부와 유형을 알려주는 웹 서비스입니다.",
     period: "2026.09",
     team: "6명",
-    role: "프런트엔드·백엔드 개발, 1·2차 모델을 서비스에 연결",
+    role: "프로젝트 총괄, 데이터셋 구축, 백엔드 개발, 1·2차 모델을 서비스에 연결",
     tech: "React, FastAPI, XGBoost, MalConv2",
     repo: gh("midterm-project"),
     page: "/projects/malware/",
@@ -100,7 +100,7 @@ export const home = {
   subs: [
     {
       id: "malware", alt: "단일 파일 분석 결과 화면. 유효한 PE 파일, 1차 분석 악성 확률 99.50%, 2차 분류 ransomware가 나란히 보인다.",
-      did: ["React 업로드·진행률·결과 화면", "FastAPI 분석 API와 1·2차 모델 연결"],
+      did: ["논문 저자에게 받은 파일로 학습용 데이터셋 구축", "FastAPI 분석 API와 1·2차 모델 연결"],
       issue: {
         title: "모델을 불러오는 동안 서버가 멈추지 않게 하기",
         fix: "2차 모델은 처음 필요할 때 별도 스레드에서 한 번만 불러오고, XGBoost와 PyTorch가 CPU 스레드를 두고 서로 기다리지 않게 스레드 수를 고정했습니다.",
